@@ -24,6 +24,39 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 .fila article,.fila figure{flex:0 0 min(84%,340px)!important;scroll-snap-align:start}.fila figure img{height:300px!important}}
 .pestana{border-bottom:2px solid transparent!important;color:#545E78}.pestana[aria-pressed="true"]{border-bottom-color:#E46322!important;color:#1B2A57}
 [hidden]{display:none!important}
+
+/* ===== v2: mejoras ===== */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.3);text-decoration:none;transition:transform .2s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+@media(max-width:600px){.wa-float{right:14px;bottom:14px;width:52px;height:52px}.wa-float svg{width:28px;height:28px}}
+.room-media{position:relative;cursor:pointer;overflow:hidden}
+.room-media .room-count{position:absolute;right:10px;bottom:10px;background:rgba(15,25,60,.78);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:20px;display:flex;align-items:center;gap:5px;pointer-events:none}
+.room-media .room-ver{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;background:rgba(15,25,60,.25)}
+.room-media:hover .room-ver{opacity:1}
+.room-media .room-ver span{background:#fff;color:#1B2A57;font-weight:600;font-size:13px;padding:8px 16px;border-radius:4px}
+.lb-overlay{position:fixed;inset:0;background:rgba(10,16,38,.93);z-index:60;display:none;align-items:center;justify-content:center}
+.lb-overlay.open{display:flex}
+.lb-img{max-width:92vw;max-height:82vh;object-fit:contain;border-radius:6px;user-select:none}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.14);border:none;color:#fff;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-btn:hover{background:rgba(255,255,255,.28)}
+.lb-prev{left:16px}.lb-next{right:16px}
+.lb-close{position:absolute;top:16px;right:18px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);border:none;color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.lb-dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+.lb-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4)}
+.lb-dot.act{background:#fff;width:22px;border-radius:5px}
+@media(max-width:600px){.lb-btn{width:42px;height:42px;font-size:22px}.lb-prev{left:6px}.lb-next{right:6px}}
+#planes-especiales{display:none}
+.pe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.pe-card{background:#fff;border:1px solid #E6E2DA;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(22,36,79,.07)}
+.pe-img{width:100%;height:210px;object-fit:cover;background:#eee}
+.pe-emoji{width:100%;height:210px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#f3ead9,#e9d9c3)}
+.pe-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.pe-nombre{font-family:Marcellus,Georgia,serif;font-size:22px;margin:0 0 8px;color:#1B2A57}
+.pe-desc{color:#545E78;font-size:14px;line-height:1.6;margin:0 0 14px;flex:1}
+.pe-precio{font-family:Marcellus,Georgia,serif;font-size:22px;color:#C74E12;margin:0 0 14px}
+.pe-btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;background:#C74E12;color:#fff;border-radius:3px;text-decoration:none;font-weight:600;font-size:14px}
+
 </style>
 </head>
 <body>
@@ -150,6 +183,12 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 </div>
 </section>
 
+<section id="planes-especiales" style="max-width:1240px;margin:0 auto;padding:clamp(52px,8vw,112px) clamp(20px,4vw,48px);box-sizing:border-box">
+<h2 id="pe-titulo" style="margin:0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(32px,3.4vw,44px);line-height:1.12">Planes especiales</h2>
+<p id="pe-subtitulo" style="margin:14px 0 40px;max-width:580px;color:#545E78"></p>
+<div class="pe-grid" id="pe-grid"></div>
+</section>
+
 <section aria-label="Galería" style="max-width: 1240px; margin: 0 auto; padding: clamp(52px, 8vw, 112px) clamp(20px, 4vw, 48px); box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px; margin-bottom: 32px"><h2 style="margin: 0; font-family: Marcellus, Georgia, serif; font-weight: 400; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.12" data-c="galeria.titulo">Así se vive la hostería</h2><a href="https://www.instagram.com/hosteriamiradordelsol_" data-c="contacto.instagram" data-href target="_blank" rel="noopener" style="min-height: 44px; display: inline-flex; align-items: center; font-weight: 600">Ver más en Instagram</a></div>
 <div class="fila" tabindex="0" role="group" aria-label="Fotos de la hostería"><div class="tira" style="display: flex; flex-wrap: wrap; gap: 24px 16px">
@@ -262,11 +301,110 @@ function fill(d){
     el.setAttribute('href','https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg));
   });
   if(typeof actualizar==='function') actualizar();
+  try{ enhanceV2(d); }catch(e){ console.log('enhanceV2',e); }
 }
+
+/* ===== v2: carruseles, lightbox, planes especiales ===== */
+var _heroTimer=null,_roomTimers=[];
+function _imgs(arr,fb){ return (arr&&arr.length)?arr.slice():(fb?[fb]:[]); }
+function heroCarousel(fotos){
+  var base=document.querySelector('[data-c="portada.foto"]'); if(!base) return;
+  var cont=base.parentElement;
+  cont.querySelectorAll('.hero-extra').forEach(function(e){e.remove();});
+  if(_heroTimer){clearInterval(_heroTimer);_heroTimer=null;}
+  if(!fotos.length) return;
+  base.style.transition='opacity 1.2s ease'; base.src=fotos[0];
+  var layers=[base];
+  for(var k=1;k<fotos.length;k++){
+    var l=base.cloneNode(false); l.className='hero-extra';
+    l.removeAttribute('data-c'); l.removeAttribute('data-img');
+    l.src=fotos[k]; l.style.opacity='0'; l.style.transition='opacity 1.2s ease';
+    cont.insertBefore(l, base.nextSibling); layers.push(l);
+  }
+  layers.forEach(function(l,i){ l.style.opacity=i===0?'1':'0'; });
+  if(fotos.length<2) return;
+  var idx=0;
+  _heroTimer=setInterval(function(){ layers[idx].style.opacity='0'; idx=(idx+1)%layers.length; layers[idx].style.opacity='1'; },5000);
+}
+function roomsCarousel(d){
+  _roomTimers.forEach(function(t){clearInterval(t);}); _roomTimers=[];
+  var habs=(d.hospedaje&&d.hospedaje.habitaciones)||[];
+  for(var i=0;i<habs.length;i++){ (function(i){
+    var img=document.querySelector('[data-c="hospedaje.habitaciones.'+i+'.foto"]'); if(!img) return;
+    var fotos=_imgs(habs[i].fotos, habs[i].foto); if(!fotos.length) return;
+    img.src=fotos[0];
+    var media=img.parentElement;
+    if(!media.classList.contains('room-media')){
+      media=document.createElement('div'); media.className='room-media';
+      img.parentNode.insertBefore(media,img); media.appendChild(img);
+      var ver=document.createElement('div'); ver.className='room-ver'; ver.innerHTML='<span>Ver fotos</span>'; media.appendChild(ver);
+      var badge=document.createElement('div'); badge.className='room-count'; media.appendChild(badge);
+    }
+    var badge=media.querySelector('.room-count');
+    badge.textContent='\uD83D\uDCF7 '+fotos.length; badge.style.display=fotos.length>1?'flex':'none';
+    media.onclick=function(){ openLightbox(fotos,0); };
+    if(fotos.length>1){ var idx=0; var t=setInterval(function(){ idx=(idx+1)%fotos.length; img.src=fotos[idx]; },4000+i*700); _roomTimers.push(t); }
+  })(i); }
+}
+var _lb={fotos:[],idx:0};
+function openLightbox(fotos,start){ if(!fotos||!fotos.length)return; _lb.fotos=fotos; _lb.idx=start||0; renderLb(); document.getElementById('lb').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeLightbox(){ document.getElementById('lb').classList.remove('open'); document.body.style.overflow=''; }
+function lbMove(n){ _lb.idx=(_lb.idx+n+_lb.fotos.length)%_lb.fotos.length; renderLb(); }
+function renderLb(){
+  document.getElementById('lb-img').src=_lb.fotos[_lb.idx];
+  document.getElementById('lb-dots').innerHTML=_lb.fotos.map(function(_,i){return '<div class="lb-dot'+(i===_lb.idx?' act':'')+'"></div>';}).join('');
+  var m=_lb.fotos.length>1;
+  document.getElementById('lb-prev').style.display=m?'flex':'none';
+  document.getElementById('lb-next').style.display=m?'flex':'none';
+}
+function wireLightbox(){
+  if(window._lbWired)return; window._lbWired=true;
+  document.getElementById('lb-close').onclick=closeLightbox;
+  document.getElementById('lb-prev').onclick=function(){lbMove(-1);};
+  document.getElementById('lb-next').onclick=function(){lbMove(1);};
+  document.getElementById('lb').addEventListener('click',function(e){ if(e.target.id==='lb') closeLightbox(); });
+  document.addEventListener('keydown',function(e){ var o=document.getElementById('lb'); if(!o.classList.contains('open'))return; if(e.key==='Escape')closeLightbox(); if(e.key==='ArrowLeft')lbMove(-1); if(e.key==='ArrowRight')lbMove(1); });
+  var sx=null,lb=document.getElementById('lb');
+  lb.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+  lb.addEventListener('touchend',function(e){ if(sx===null)return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) lbMove(dx<0?1:-1); sx=null; });
+}
+function renderPlanes(pe,wa){
+  var sec=document.getElementById('planes-especiales'); if(!sec)return;
+  var items=(pe&&pe.items)||[];
+  if(!items.length){ sec.style.display='none'; return; }
+  if(pe.titulo) document.getElementById('pe-titulo').textContent=pe.titulo;
+  var sub=document.getElementById('pe-subtitulo');
+  if(pe.subtitulo){ sub.textContent=pe.subtitulo; sub.style.display='block'; } else { sub.style.display='none'; }
+  document.getElementById('pe-grid').innerHTML=items.map(function(it){
+    var img=it.foto?'<img class="pe-img" src="'+it.foto+'" alt="">':'<div class="pe-emoji">\uD83C\uDF89</div>';
+    var precio=(it.precio&&Number(it.precio)>0)?'<div class="pe-precio">$'+Number(it.precio).toLocaleString("es-CO")+'</div>':'';
+    var msg=encodeURIComponent('Hola, quiero informacion del plan especial: '+(it.nombre||''));
+    return '<div class="pe-card">'+img+'<div class="pe-body"><h3 class="pe-nombre">'+(it.nombre||'')+'</h3><p class="pe-desc">'+(it.descripcion||'')+'</p>'+precio+'<a class="pe-btn" href="https://wa.me/'+wa+'?text='+msg+'" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div>';
+  }).join('');
+  sec.style.display='block';
+}
+function enhanceV2(d){
+  if(!d)return;
+  wireLightbox();
+  var wa=(d.contacto&&d.contacto.whatsapp)||'573107314735';
+  heroCarousel(_imgs(d.portada&&d.portada.fotos, d.portada&&d.portada.foto));
+  roomsCarousel(d);
+  renderPlanes(d.planes_especiales, wa);
+}
+
 fetch(SUPA_URL+'/rest/v1/paginas?slug=eq.mirador&select=datos',{headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}})
   .then(function(r){return r.ok?r.json():Promise.reject(r.status);})
   .then(function(rows){ if(rows&&rows[0]&&rows[0].datos) fill(rows[0].datos); })
   .catch(function(){});
 </script>
+<div class="lb-overlay" id="lb">
+<button class="lb-close" id="lb-close" aria-label="Cerrar">&#10005;</button>
+<button class="lb-btn lb-prev" id="lb-prev" aria-label="Anterior">&#8249;</button>
+<img class="lb-img" id="lb-img" alt="">
+<button class="lb-btn lb-next" id="lb-next" aria-label="Siguiente">&#8250;</button>
+<div class="lb-dots" id="lb-dots"></div>
+</div>
+<a class="wa-float" id="wa-float" data-wa data-msg="Hola, quiero informaci&#243;n de Hoster&#237;a Mirador del Sol" href="https://wa.me/573107314735" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
 </body>
 </html>

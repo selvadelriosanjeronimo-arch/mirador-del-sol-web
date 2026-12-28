@@ -6,90 +6,91 @@
 <title>Panel de contenido · Portafolio Turístico</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
-  :root{
-    --azul:#16244F; --azul2:#243F8F; --tinta:#1B2A57; --naranja:#C74E12; --naranja2:#E46322;
-    --gris:#545E78; --linea:#D8DCE6; --fondo:#F4F5F9; --verde:#1D9E75;
-  }
+  :root{--azul:#16244F;--azul2:#243F8F;--tinta:#1B2A57;--naranja:#C74E12;--naranja2:#E46322;--gris:#545E78;--linea:#E2E5EC;--fondo:#EEF1F6;--verde:#1D9E75}
   *{box-sizing:border-box}
   body{margin:0;font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--tinta);background:var(--fondo)}
   a{color:var(--azul2)}
-  /* ---------- LOGIN ---------- */
-  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
-         background:radial-gradient(1100px 620px at 50% -12%, #2b4aa0 0%, var(--azul2) 30%, var(--azul) 62%, #0e1836 100%)}
+  /* LOGIN */
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(1100px 620px at 50% -12%,#2b4aa0 0%,var(--azul2) 30%,var(--azul) 62%,#0e1836 100%)}
   .login-card{background:#fff;border-radius:16px;box-shadow:0 30px 72px rgba(5,12,35,.48);padding:40px 36px 34px;width:100%;max-width:412px;text-align:center;position:relative;overflow:hidden}
   .login-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--naranja2),var(--naranja))}
   .login-logo{width:78px;height:78px;object-fit:contain;margin:6px auto 16px;display:block}
   .login-card h1{margin:0 0 4px;font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:27px;color:var(--tinta)}
   .login-card .sub{margin:0 0 26px;color:var(--gris);font-size:14px}
   .login-card .campo{text-align:left}
-  .login-card .btn-primary{margin-top:6px}
+  .login-error{color:#C0392B;font-size:14px;margin:0 0 14px;display:none}
+  /* CAMPOS */
   .campo{margin-bottom:16px}
-  .campo label{display:block;font-size:13px;color:var(--gris);margin-bottom:6px}
-  .campo input,.campo textarea,.campo select{width:100%;border:1px solid var(--linea);border-radius:4px;padding:11px 12px;font:500 15px 'Hanken Grotesk',sans-serif;color:var(--tinta);background:#fff}
+  .campo label{display:block;font-size:13px;color:var(--gris);margin-bottom:6px;font-weight:500}
+  .campo input,.campo textarea,.campo select{width:100%;border:1px solid var(--linea);border-radius:8px;padding:11px 12px;font:500 15px 'Hanken Grotesk',sans-serif;color:var(--tinta);background:#fff}
   .campo textarea{min-height:84px;resize:vertical;line-height:1.5}
-  .campo input:focus,.campo textarea:focus{outline:2px solid var(--naranja);outline-offset:1px;border-color:transparent}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:4px;font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer;text-decoration:none}
+  .campo input:focus,.campo textarea:focus,.campo select:focus{outline:2px solid var(--naranja);outline-offset:1px;border-color:transparent}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:9px;font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer;text-decoration:none}
   .btn-primary{background:var(--naranja);color:#fff;width:100%}
   .btn-primary:hover{background:#b04410}
-  .btn-sec{background:#fff;border:1px solid var(--tinta);color:var(--tinta)}
-  .login-error{color:#C0392B;font-size:14px;margin:0 0 14px;display:none}
-  /* ---------- PANEL ---------- */
+  /* PANEL */
   #panel{display:none}
-  .topbar{position:sticky;top:0;z-index:10;background:var(--azul);color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px clamp(16px,3vw,32px)}
-  .topbar .marca{font-weight:700;font-size:16px}
-  .topbar select{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:4px;padding:8px 10px;font:600 14px 'Hanken Grotesk',sans-serif}
+  .topbar{position:sticky;top:0;z-index:20;background:var(--azul);color:#fff;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px clamp(16px,3vw,32px);box-shadow:0 2px 16px rgba(0,0,0,.25)}
+  .topbar .marca{font-family:'Marcellus',Georgia,serif;font-size:18px;letter-spacing:.3px}
+  .topbar select{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:8px;padding:8px 10px;font:600 14px 'Hanken Grotesk',sans-serif}
   .topbar .sp{flex:1}
   .topbar .btn{min-height:40px;padding:0 16px;font-size:14px}
   .btn-guardar{background:var(--verde);color:#fff}
   .btn-guardar:hover{background:#17835f}
   .btn-salir{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
+  .intro-tip{max-width:900px;margin:18px auto -6px;padding:0 clamp(16px,3vw,32px);color:var(--gris);font-size:13.5px}
   .wrap{max-width:900px;margin:0 auto;padding:clamp(16px,3vw,32px)}
-  .seccion{background:#fff;border:1px solid var(--linea);border-radius:6px;margin-bottom:18px;overflow:hidden}
-  .seccion-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;cursor:pointer;user-select:none;background:#fff}
-  .seccion-h h2{margin:0;font-size:17px}
+  .seccion{background:#fff;border:1px solid var(--linea);border-radius:12px;margin-bottom:16px;overflow:hidden;box-shadow:0 4px 18px rgba(22,36,79,.05)}
+  .seccion-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;cursor:pointer;user-select:none}
+  .seccion-h h2{margin:0;font-size:16px;display:flex;align-items:center;gap:10px}
+  .seccion-h .ic{font-size:18px}
   .seccion-h .fl{color:var(--naranja);font-size:20px;transition:transform .2s}
   .seccion.cerrada .fl{transform:rotate(-90deg)}
-  .seccion-b{padding:4px 20px 20px}
+  .seccion-b{padding:6px 20px 20px}
   .seccion.cerrada .seccion-b{display:none}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
   @media(max-width:640px){.grid2{grid-template-columns:1fr}}
-  .bloque{border:1px solid var(--linea);border-radius:6px;padding:14px 16px;margin:14px 0;background:#FBFBFD}
-  .bloque h3{margin:0 0 10px;font-size:14px;color:var(--azul2);text-transform:uppercase;letter-spacing:.03em}
+  .bloque{border:1px solid var(--linea);border-radius:10px;padding:14px 16px;margin:14px 0;background:#FAFBFD}
+  .bloque h3{margin:0 0 10px;font-size:13px;color:var(--azul2);text-transform:uppercase;letter-spacing:.04em}
+  .pe-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pe-head h3{margin:0}
+  /* imagen simple */
   .img-field{display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
-  .img-field img{width:120px;height:84px;object-fit:cover;border-radius:4px;border:1px solid var(--linea);background:#eee}
+  .img-field img{width:120px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--linea);background:#eee}
   .img-field .img-ctrl{flex:1;min-width:180px}
   .img-field input[type=file]{font-size:13px}
-  .hint{font-size:12px;color:var(--gris);margin-top:4px}
-  /* ---------- TOAST ---------- */
-  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 22px;border-radius:6px;font-size:14px;font-weight:500;box-shadow:0 6px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
-  #toast.show{opacity:1}
-  #toast.ok{background:var(--verde)}
-  #toast.err{background:#C0392B}
+  /* lista de imagenes */
+  .il-label{font-size:13px;color:var(--gris);margin:6px 0 8px;font-weight:500}
+  .il{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  .il-cell{position:relative;width:104px;height:78px;border-radius:8px;overflow:hidden;border:1px solid var(--linea)}
+  .il-cell img{width:100%;height:100%;object-fit:cover;display:block}
+  .il-del{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.65);border:none;color:#fff;font-size:12px;cursor:pointer}
+  .il-add{width:104px;height:78px;border:2px dashed var(--naranja2);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--naranja);font-weight:600;font-size:13px;cursor:pointer;background:#fff7f2}
+  /* lista de texto */
+  .sl-row{display:flex;gap:8px;margin-bottom:8px}
+  .sl-row input{flex:1;border:1px solid var(--linea);border-radius:8px;padding:10px 12px;font:500 15px 'Hanken Grotesk',sans-serif}
+  .sl-del{width:40px;border:1px solid var(--linea);background:#fff;border-radius:8px;color:#C0392B;cursor:pointer;font-size:13px}
+  .sl-add{margin-top:4px;background:rgba(0,200,180,.1);border:1px dashed var(--azul2);color:var(--azul2);border-radius:8px;padding:10px 16px;cursor:pointer;font:600 14px 'Hanken Grotesk',sans-serif}
+  .hint{font-size:12px;color:var(--gris);margin:2px 0 14px}
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 22px;border-radius:9px;font-size:14px;font-weight:500;box-shadow:0 6px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+  #toast.show{opacity:1}#toast.ok{background:var(--verde)}#toast.err{background:#C0392B}
   #cargando{padding:60px;text-align:center;color:var(--gris)}
 </style>
 </head>
 <body>
 
-<!-- ===================== LOGIN ===================== -->
 <div id="login">
   <form class="login-card" id="login-form" autocomplete="on">
     <img class="login-logo" src="img/logo.png" alt="" onerror="this.style.display='none'">
     <h1>Panel de contenido</h1>
     <p class="sub">Portafolio Turístico · acceso de marketing</p>
     <p class="login-error" id="login-error"></p>
-    <div class="campo">
-      <label for="email">Correo</label>
-      <input id="email" type="email" required autocomplete="username">
-    </div>
-    <div class="campo">
-      <label for="password">Contraseña</label>
-      <input id="password" type="password" required autocomplete="current-password">
-    </div>
+    <div class="campo"><label for="email">Correo</label><input id="email" type="email" required autocomplete="username"></div>
+    <div class="campo"><label for="password">Contraseña</label><input id="password" type="password" required autocomplete="current-password"></div>
     <button class="btn btn-primary" id="btn-login" type="submit">Entrar</button>
   </form>
 </div>
 
-<!-- ===================== PANEL ===================== -->
 <div id="panel">
   <div class="topbar">
     <span class="marca">Portafolio · Contenido web</span>
@@ -98,6 +99,7 @@
     <button class="btn btn-guardar" id="btn-guardar" type="button">Guardar cambios</button>
     <button class="btn btn-salir" id="btn-salir" type="button">Salir</button>
   </div>
+  <div class="intro-tip">Edita el contenido y dale <b>Guardar cambios</b>. Los cambios aparecen en la página al recargarla. Para las fotos, usa el botón <b>+ Foto</b>.</div>
   <div class="wrap">
     <div id="cargando">Cargando contenido…</div>
     <div id="form"></div>
@@ -113,324 +115,308 @@
   var SUPA_URL='https://xvklbkptoslebfwwvnhy.supabase.co';
   var SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh2a2xia3B0b3NsZWJmd3d2bmh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3OTg3MjQsImV4cCI6MjA5NDM3NDcyNH0.5zTaHUqHQH4CYslGhxb0VCAWkr5hei9FuT8YNn315Ag';
   var BUCKET='webs';
-  var sb=null;
-  var SLUG='mirador';
-  var CURRENT=null;   // datos cargados de la propiedad actual
+  var sb=null, SLUG='mirador', CURRENT=null, _pending=[];
 
-  /* ---------- helpers de datos ---------- */
   function deepClone(o){ return JSON.parse(JSON.stringify(o)); }
-  function getPath(o,p){ return p.split('.').reduce(function(a,k){ return a==null?undefined:a[k]; }, o); }
-  function setPath(o,p,v){
-    var ks=p.split('.'), cur=o;
-    for(var i=0;i<ks.length-1;i++){
-      var k=ks[i];
-      if(cur[k]==null){ cur[k]=(/^\d+$/.test(ks[i+1]))?[]:{}; }
-      cur=cur[k];
-    }
-    cur[ks[ks.length-1]]=v;
-    return o;
-  }
+  function getPath(o,p){ return p.split('.').reduce(function(a,k){ return a==null?undefined:a[k]; },o); }
+  function setPath(o,p,v){ var ks=p.split('.'),cur=o; for(var i=0;i<ks.length-1;i++){ var k=ks[i]; if(cur[k]==null){ cur[k]=(/^\d+$/.test(ks[i+1]))?[]:{}; } cur=cur[k]; } cur[ks[ks.length-1]]=v; return o; }
+  function cssId(p){ return p.replace(/[^a-z0-9]/gi,'_'); }
+  function el(tag,cls){ var e=document.createElement(tag); if(cls)e.className=cls; return e; }
 
-  /* ---------- esquema del formulario (Mirador) ---------- */
-  function habitacion(i,conTarifas){
-    var f=[
-      {l:'Nombre',p:'hospedaje.habitaciones.'+i+'.nombre',t:'text'},
-      {l:'Descripción',p:'hospedaje.habitaciones.'+i+'.descripcion',t:'textarea'},
-      {l:'Foto',p:'hospedaje.habitaciones.'+i+'.foto',t:'image'}
-    ];
-    if(conTarifas){
-      f.push({l:'Tarifa lunes a viernes (COP)',p:'hospedaje.habitaciones.'+i+'.tarifas.lun_vie',t:'money'});
-      f.push({l:'Tarifa sábado y domingo (COP)',p:'hospedaje.habitaciones.'+i+'.tarifas.sab_dom',t:'money'});
-      f.push({l:'Tarifa temporada alta (COP)',p:'hospedaje.habitaciones.'+i+'.tarifas.temporada_alta',t:'money'});
-    } else {
-      f.push({l:'Nota de tarifa',p:'hospedaje.habitaciones.'+i+'.nota_tarifa',t:'text'});
-    }
-    return {sub:f};
-  }
-  function plan(i,n){
-    return {sub:[
-      {l:'Nombre',p:'dia_de_sol.planes.'+i+'.nombre',t:'text'},
-      {l:'Incluye',p:'dia_de_sol.planes.'+i+'.incluye',t:'text'},
-      {l:'En semana (COP)',p:'dia_de_sol.planes.'+i+'.semana',t:'money'},
-      {l:'Fin de semana (COP)',p:'dia_de_sol.planes.'+i+'.finde',t:'money'},
-      {l:'Puente festivo (COP)',p:'dia_de_sol.planes.'+i+'.puente',t:'money'}
-    ]};
-  }
-  function galfoto(i){
-    return {sub:[
-      {l:'Foto',p:'galeria.fotos.'+i+'.foto',t:'image'},
-      {l:'Texto',p:'galeria.fotos.'+i+'.texto',t:'text'}
-    ]};
-  }
-  function pregunta(i){
-    return {sub:[
-      {l:'Pregunta',p:'preguntas.'+i+'.p',t:'text'},
-      {l:'Respuesta',p:'preguntas.'+i+'.r',t:'textarea'}
-    ]};
-  }
-  var FORM=[
-    {sec:'Contacto',campos:[
-      {l:'WhatsApp (con 57, sin + ni espacios)',p:'contacto.whatsapp',t:'text'},
-      {l:'Teléfono 1',p:'contacto.telefono1',t:'text'},
-      {l:'Teléfono 2',p:'contacto.telefono2',t:'text'},
-      {l:'Correo',p:'contacto.correo',t:'text'},
-      {l:'Instagram (URL)',p:'contacto.instagram',t:'text'},
-      {l:'Facebook (URL)',p:'contacto.facebook',t:'text'},
-      {l:'Ubicación (barra superior)',p:'contacto.ubicacion_barra',t:'text'}
-    ]},
-    {sec:'Portada',campos:[
-      {l:'Título',p:'portada.titulo',t:'text'},
-      {l:'Subtítulo',p:'portada.subtitulo',t:'textarea'},
-      {l:'Foto de portada',p:'portada.foto',t:'image'}
-    ]},
-    {sec:'Introducción',campos:[
-      {l:'Frase principal',p:'intro.frase',t:'textarea'},
-      {bloque:'Destacado 1',sub:[{l:'Número',p:'intro.destacados.0.numero',t:'text'},{l:'Texto',p:'intro.destacados.0.texto',t:'text'}]},
-      {bloque:'Destacado 2',sub:[{l:'Número',p:'intro.destacados.1.numero',t:'text'},{l:'Texto',p:'intro.destacados.1.texto',t:'text'}]},
-      {bloque:'Destacado 3',sub:[{l:'Número',p:'intro.destacados.2.numero',t:'text'},{l:'Texto',p:'intro.destacados.2.texto',t:'text'}]},
-      {bloque:'Destacado 4',sub:[{l:'Número',p:'intro.destacados.3.numero',t:'text'},{l:'Texto',p:'intro.destacados.3.texto',t:'text'}]}
-    ]},
-    {sec:'Hospedaje',campos:[
-      {l:'Título',p:'hospedaje.titulo',t:'text'},
-      {l:'Subtítulo',p:'hospedaje.subtitulo',t:'textarea'},
-      {l:'Nota (bajo las habitaciones)',p:'hospedaje.nota',t:'text'},
-      Object.assign({bloque:'Habitación 1'},habitacion(0,true)),
-      Object.assign({bloque:'Habitación 2'},habitacion(1,true)),
-      Object.assign({bloque:'Habitación 3'},habitacion(2,false))
-    ]},
-    {sec:'Día de sol',campos:[
-      {l:'Título',p:'dia_de_sol.titulo',t:'text'},
-      {l:'Descripción',p:'dia_de_sol.descripcion',t:'textarea'},
-      {l:'Foto',p:'dia_de_sol.foto',t:'image'},
-      {bloque:'Servicios',sub:[
-        {l:'Servicio 1',p:'dia_de_sol.servicios.0',t:'text'},
-        {l:'Servicio 2',p:'dia_de_sol.servicios.1',t:'text'},
-        {l:'Servicio 3',p:'dia_de_sol.servicios.2',t:'text'},
-        {l:'Servicio 4',p:'dia_de_sol.servicios.3',t:'text'},
-        {l:'Servicio 5',p:'dia_de_sol.servicios.4',t:'text'},
-        {l:'Servicio 6',p:'dia_de_sol.servicios.5',t:'text'},
-        {l:'Servicio 7',p:'dia_de_sol.servicios.6',t:'text'},
-        {l:'Servicio 8',p:'dia_de_sol.servicios.7',t:'text'}
-      ]},
-      Object.assign({bloque:'Plan A'},plan(0)),
-      Object.assign({bloque:'Plan B'},plan(1)),
-      Object.assign({bloque:'Plan C'},plan(2))
-    ]},
-    {sec:'Promociones',campos:[
-      {l:'Título',p:'promociones.titulo',t:'text'},
-      {l:'Subtítulo',p:'promociones.subtitulo',t:'textarea'},
-      {bloque:'Promoción 1',sub:[{l:'Título',p:'promociones.items.0.titulo',t:'text'},{l:'Texto',p:'promociones.items.0.texto',t:'text'}]},
-      {bloque:'Promoción 2',sub:[{l:'Título',p:'promociones.items.1.titulo',t:'text'},{l:'Texto',p:'promociones.items.1.texto',t:'text'}]}
-    ]},
-    {sec:'Galería',campos:[
-      {l:'Título',p:'galeria.titulo',t:'text'},
-      Object.assign({bloque:'Foto 1'},galfoto(0)),
-      Object.assign({bloque:'Foto 2'},galfoto(1)),
-      Object.assign({bloque:'Foto 3'},galfoto(2)),
-      Object.assign({bloque:'Foto 4'},galfoto(3)),
-      Object.assign({bloque:'Foto 5'},galfoto(4))
-    ]},
-    {sec:'Eventos',campos:[
-      {l:'Título',p:'eventos.titulo',t:'text'},
-      {l:'Descripción',p:'eventos.descripcion',t:'textarea'},
-      {l:'Foto',p:'eventos.foto',t:'image'}
-    ]},
-    {sec:'Preguntas frecuentes',campos:[
-      Object.assign({bloque:'Pregunta 1'},pregunta(0)),
-      Object.assign({bloque:'Pregunta 2'},pregunta(1)),
-      Object.assign({bloque:'Pregunta 3'},pregunta(2)),
-      Object.assign({bloque:'Pregunta 4'},pregunta(3)),
-      Object.assign({bloque:'Pregunta 5'},pregunta(4)),
-      Object.assign({bloque:'Pregunta 6'},pregunta(5))
-    ]},
-    {sec:'Cómo llegar',campos:[
-      {l:'Título',p:'llegar.titulo',t:'text'},
-      {l:'Dirección',p:'llegar.direccion',t:'text'},
-      {l:'Enlace de Google Maps',p:'llegar.maps',t:'text'},
-      {l:'En carro',p:'llegar.en_carro',t:'textarea'},
-      {l:'En bus',p:'llegar.en_bus',t:'textarea'}
-    ]}
-  ];
-
-  /* ---------- construir un campo ---------- */
-  function crearCampo(c){
-    var val=getPath(CURRENT, c.p);
-    if(val==null) val='';
-    if(c.t==='image'){
-      var wrapImg=document.createElement('div');
-      wrapImg.className='img-field';
-      wrapImg.setAttribute('data-path',c.p);
-      wrapImg.setAttribute('data-type','image');
-      wrapImg.dataset.url=val||'';
-      var img=document.createElement('img');
-      img.src=val||''; img.alt='';
-      var ctrl=document.createElement('div'); ctrl.className='img-ctrl';
-      var lab=document.createElement('label'); lab.textContent=c.l; lab.style.cssText='display:block;font-size:13px;color:var(--gris);margin-bottom:6px';
-      var file=document.createElement('input'); file.type='file'; file.accept='image/*';
-      var hint=document.createElement('div'); hint.className='hint'; hint.textContent='Sube una imagen para reemplazarla.';
-      file.addEventListener('change',function(){ if(file.files&&file.files[0]) subirImagen(file.files[0], wrapImg, img); });
-      ctrl.appendChild(lab); ctrl.appendChild(file); ctrl.appendChild(hint);
-      wrapImg.appendChild(img); wrapImg.appendChild(ctrl);
-      return wrapImg;
-    }
-    var campo=document.createElement('div'); campo.className='campo';
-    var lb=document.createElement('label'); lb.textContent=c.l; campo.appendChild(lb);
-    var input;
-    if(c.t==='textarea'){ input=document.createElement('textarea'); }
-    else { input=document.createElement('input'); input.type=(c.t==='money')?'number':'text'; if(c.t==='money') input.min='0'; }
-    input.value=val;
-    input.setAttribute('data-path',c.p);
-    input.setAttribute('data-type',c.t);
-    campo.appendChild(input);
-    return campo;
-  }
-
-  /* ---------- construir el formulario ---------- */
-  function buildForm(datos){
-    CURRENT=deepClone(datos);
-    var cont=document.getElementById('form');
-    cont.innerHTML='';
-    FORM.forEach(function(s,idx){
-      var sec=document.createElement('div'); sec.className='seccion'+(idx>0?' cerrada':'');
-      var h=document.createElement('div'); h.className='seccion-h';
-      h.innerHTML='<h2>'+s.sec+'</h2><span class="fl">▾</span>';
-      h.addEventListener('click',function(){ sec.classList.toggle('cerrada'); });
-      var b=document.createElement('div'); b.className='seccion-b';
-      s.campos.forEach(function(c){
-        if(c.bloque){
-          var bl=document.createElement('div'); bl.className='bloque';
-          var t=document.createElement('h3'); t.textContent=c.bloque; bl.appendChild(t);
-          var g=document.createElement('div'); g.className='grid2';
-          c.sub.forEach(function(sc){ g.appendChild(crearCampo(sc)); });
-          bl.appendChild(g); b.appendChild(bl);
-        } else {
-          b.appendChild(crearCampo(c));
-        }
-      });
-      sec.appendChild(h); sec.appendChild(b); cont.appendChild(sec);
-    });
-  }
-
-  /* ---------- recolectar valores del formulario ---------- */
-  function collectForm(){
-    var datos=deepClone(CURRENT);
-    var nodos=document.querySelectorAll('[data-path]');
-    for(var i=0;i<nodos.length;i++){
-      var el=nodos[i];
-      var path=el.getAttribute('data-path');
-      var type=el.getAttribute('data-type');
-      var v;
-      if(type==='image'){ v=el.dataset.url||getPath(datos,path)||''; }
-      else {
-        v=el.value;
-        if(type==='money'){ v=parseInt(String(v).replace(/[^\d]/g,''),10); if(isNaN(v)) v=0; }
-      }
-      setPath(datos,path,v);
-    }
-    return datos;
-  }
-
-  /* ---------- subir imagen a Supabase Storage ---------- */
-  function subirImagen(file, wrapImg, imgEl){
-    if(file.size>5*1024*1024){ toast('La imagen supera 5 MB',false); return; }
+  /* ---------- subida de imagenes ---------- */
+  function uploadTo(file,cb){
+    if(file.size>5*1024*1024){ toast('La imagen supera 5 MB',false); cb(null); return; }
     toast('Subiendo imagen…',true);
     var ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
     var nombre=SLUG+'/'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.'+ext;
-    sb.storage.from(BUCKET).upload(nombre, file, {upsert:true, contentType:file.type}).then(function(res){
-      if(res.error){ toast('Error subiendo: '+res.error.message,false); return; }
-      var pub=sb.storage.from(BUCKET).getPublicUrl(nombre);
-      var url=pub.data.publicUrl;
-      wrapImg.dataset.url=url;
-      imgEl.src=url;
-      toast('Imagen subida ✓',true);
-    }).catch(function(e){ toast('Error subiendo imagen',false); });
+    sb.storage.from(BUCKET).upload(nombre,file,{upsert:true,contentType:file.type}).then(function(res){
+      if(res.error){ toast('Error subiendo: '+res.error.message,false); cb(null); return; }
+      var url=sb.storage.from(BUCKET).getPublicUrl(nombre).data.publicUrl;
+      toast('Imagen subida ✓',true); cb(url);
+    }).catch(function(){ toast('Error subiendo imagen',false); cb(null); });
   }
 
-  /* ---------- toast ---------- */
-  var toastT=null;
-  function toast(msg, ok){
-    var el=document.getElementById('toast');
-    el.textContent=msg;
-    el.className='show '+(ok?'ok':'err');
-    if(toastT) clearTimeout(toastT);
-    toastT=setTimeout(function(){ el.className=''; },2600);
+  /* ---------- campos estaticos ---------- */
+  function fieldText(label,path,type){
+    var campo=el('div','campo'); var lb=el('label'); lb.textContent=label; campo.appendChild(lb);
+    var inp = type==='textarea'?el('textarea'):el('input'); if(type!=='textarea') inp.type = type==='money'?'number':'text';
+    var v=getPath(CURRENT,path); inp.value=(v==null?'':v);
+    inp.setAttribute('data-path',path); inp.setAttribute('data-type',type||'text');
+    campo.appendChild(inp); return campo;
+  }
+  function fieldImageSingle(label,path){
+    var wrap=el('div','img-field'); wrap.setAttribute('data-path',path); wrap.setAttribute('data-type','image');
+    var v=getPath(CURRENT,path)||''; wrap.dataset.url=v;
+    var img=el('img'); img.src=v;
+    var ctrl=el('div','img-ctrl'); var lab=el('label'); lab.textContent=label; lab.style.cssText='display:block;font-size:13px;color:var(--gris);margin-bottom:6px;font-weight:500';
+    var file=el('input'); file.type='file'; file.accept='image/*';
+    file.onchange=function(){ if(file.files[0]) uploadTo(file.files[0],function(url){ if(url){ wrap.dataset.url=url; img.src=url; } }); };
+    ctrl.appendChild(lab); ctrl.appendChild(file); wrap.appendChild(img); wrap.appendChild(ctrl); return wrap;
+  }
+
+  /* ---------- lista de imagenes (varias fotos) ---------- */
+  function imageListBlock(label,arrayPath){
+    var box=el('div'); var lab=el('div','il-label'); lab.textContent=label; box.appendChild(lab);
+    var cont=el('div','il'); cont.id='il_'+cssId(arrayPath); box.appendChild(cont);
+    var hint=el('div','hint'); hint.textContent='La primera foto es la principal. Puedes subir varias; se verán en carrusel.'; box.appendChild(hint);
+    _pending.push(function(){ renderImageList(arrayPath); });
+    return box;
+  }
+  function renderImageList(arrayPath){
+    var arr=getPath(CURRENT,arrayPath); if(!Array.isArray(arr)){ arr=[]; setPath(CURRENT,arrayPath,arr); }
+    var cont=document.getElementById('il_'+cssId(arrayPath)); if(!cont) return; cont.innerHTML='';
+    arr.forEach(function(url,idx){
+      var cell=el('div','il-cell'); var im=el('img'); im.src=url; cell.appendChild(im);
+      var del=el('button','il-del'); del.type='button'; del.innerHTML='&#10005;';
+      del.onclick=function(){ arr.splice(idx,1); renderImageList(arrayPath); };
+      cell.appendChild(del); cont.appendChild(cell);
+    });
+    var add=el('label','il-add'); add.innerHTML='+ Foto';
+    var f=el('input'); f.type='file'; f.accept='image/*'; f.multiple=true; f.style.display='none';
+    f.onchange=function(e){ var files=e.target.files; Array.prototype.forEach.call(files,function(file){ uploadTo(file,function(url){ if(url){ arr.push(url); renderImageList(arrayPath); } }); }); };
+    add.appendChild(f); cont.appendChild(add);
+  }
+
+  /* ---------- lista de texto (servicios) ---------- */
+  function stringListBlock(label,arrayPath){
+    var box=el('div'); var lab=el('div','il-label'); lab.textContent=label; box.appendChild(lab);
+    var cont=el('div'); cont.id='sl_'+cssId(arrayPath); box.appendChild(cont);
+    _pending.push(function(){ renderStringList(arrayPath); });
+    return box;
+  }
+  function renderStringList(arrayPath){
+    var arr=getPath(CURRENT,arrayPath); if(!Array.isArray(arr)){ arr=[]; setPath(CURRENT,arrayPath,arr); }
+    var cont=document.getElementById('sl_'+cssId(arrayPath)); if(!cont) return; cont.innerHTML='';
+    arr.forEach(function(val,idx){
+      var row=el('div','sl-row'); var inp=el('input'); inp.type='text'; inp.value=val;
+      inp.oninput=function(){ arr[idx]=inp.value; };
+      var del=el('button','sl-del'); del.type='button'; del.innerHTML='&#10005;';
+      del.onclick=function(){ arr.splice(idx,1); renderStringList(arrayPath); };
+      row.appendChild(inp); row.appendChild(del); cont.appendChild(row);
+    });
+    var add=el('button','sl-add'); add.type='button'; add.textContent='+ Agregar';
+    add.onclick=function(){ arr.push(''); renderStringList(arrayPath); };
+    cont.appendChild(add);
+  }
+
+  /* ---------- campo "vivo" (escribe directo en el objeto) ---------- */
+  function fieldLive(label,obj,key,type){
+    var campo=el('div','campo'); var lb=el('label'); lb.textContent=label; campo.appendChild(lb);
+    var inp = type==='textarea'?el('textarea'):el('input'); if(type!=='textarea') inp.type = type==='money'?'number':'text';
+    inp.value = obj[key]!=null?obj[key]:'';
+    inp.oninput=function(){ obj[key] = type==='money' ? (parseInt(inp.value.replace(/[^0-9]/g,''),10)||0) : inp.value; };
+    campo.appendChild(inp); return campo;
+  }
+  function liveImage(label,obj){
+    var wrap=el('div','img-field'); var img=el('img'); img.src=obj.foto||'';
+    var ctrl=el('div','img-ctrl'); var lab=el('label'); lab.textContent=label; lab.style.cssText='display:block;font-size:13px;color:var(--gris);margin-bottom:6px;font-weight:500';
+    var file=el('input'); file.type='file'; file.accept='image/*';
+    file.onchange=function(){ if(file.files[0]) uploadTo(file.files[0],function(url){ if(url){ obj.foto=url; img.src=url; } }); };
+    ctrl.appendChild(lab); ctrl.appendChild(file); wrap.appendChild(img); wrap.appendChild(ctrl); return wrap;
+  }
+
+  /* ---------- planes especiales ---------- */
+  function plansBlock(){
+    var box=el('div'); var cont=el('div'); cont.id='pe_items'; box.appendChild(cont);
+    _pending.push(renderPlans); return box;
+  }
+  function renderPlans(){
+    var pe=CURRENT.planes_especiales; if(!pe){ pe={titulo:'Planes especiales',subtitulo:'',items:[]}; CURRENT.planes_especiales=pe; }
+    if(!Array.isArray(pe.items)) pe.items=[];
+    var cont=document.getElementById('pe_items'); if(!cont) return; cont.innerHTML='';
+    pe.items.forEach(function(it,idx){
+      var card=el('div','bloque');
+      var head=el('div','pe-head'); var h=el('h3'); h.textContent='Plan '+(idx+1); head.appendChild(h);
+      var del=el('button','sl-del'); del.type='button'; del.style.width='auto'; del.style.padding='6px 12px'; del.innerHTML='&#10005; Quitar';
+      del.onclick=function(){ pe.items.splice(idx,1); renderPlans(); };
+      head.appendChild(del); card.appendChild(head);
+      card.appendChild(fieldLive('Nombre',it,'nombre','text'));
+      card.appendChild(fieldLive('Descripción',it,'descripcion','textarea'));
+      card.appendChild(fieldLive('Precio (COP, deja 0 si no aplica)',it,'precio','money'));
+      card.appendChild(liveImage('Foto del plan',it));
+      cont.appendChild(card);
+    });
+    var add=el('button','sl-add'); add.type='button'; add.textContent='+ Agregar plan especial';
+    add.onclick=function(){ pe.items.push({nombre:'',descripcion:'',precio:0,foto:''}); renderPlans(); };
+    cont.appendChild(add);
+  }
+
+  /* ---------- armar formulario ---------- */
+  function sec(icon,title,abierta){
+    var s=el('div','seccion'+(abierta?'':' cerrada'));
+    var h=el('div','seccion-h'); h.innerHTML='<h2><span class="ic">'+icon+'</span>'+title+'</h2><span class="fl">&#9662;</span>';
+    h.onclick=function(){ s.classList.toggle('cerrada'); };
+    var b=el('div','seccion-b'); s.appendChild(h); s.appendChild(b);
+    return {s:s,b:b};
+  }
+
+  function buildForm(datos){
+    CURRENT=deepClone(datos); _pending=[];
+    // --- semillas para lo nuevo ---
+    if(!CURRENT.portada) CURRENT.portada={};
+    if(!Array.isArray(CURRENT.portada.fotos)) CURRENT.portada.fotos = CURRENT.portada.foto?[CURRENT.portada.foto]:[];
+    (CURRENT.hospedaje&&CURRENT.hospedaje.habitaciones||[]).forEach(function(h){ if(!Array.isArray(h.fotos)) h.fotos=h.foto?[h.foto]:[]; });
+    if(!CURRENT.planes_especiales) CURRENT.planes_especiales={titulo:'Planes especiales',subtitulo:'',items:[]};
+    if(!Array.isArray(CURRENT.planes_especiales.items)) CURRENT.planes_especiales.items=[];
+
+    var cont=document.getElementById('form'); cont.innerHTML='';
+    var first=true;
+    function open(){ var o=first; first=false; return o; }
+
+    // CONTACTO
+    var c=sec('&#128222;','Contacto',open());
+    ['whatsapp|WhatsApp (con 57, sin + ni espacios)|text','telefono1|Teléfono 1|text','telefono2|Teléfono 2|text','correo|Correo|text','instagram|Instagram (URL)|text','facebook|Facebook (URL)|text','ubicacion_barra|Ubicación (barra superior)|text'].forEach(function(f){ var p=f.split('|'); c.b.appendChild(fieldText(p[1],'contacto.'+p[0],p[2])); });
+    cont.appendChild(c.s);
+
+    // PORTADA
+    var po=sec('&#127958;','Portada',open());
+    po.b.appendChild(fieldText('Título','portada.titulo','text'));
+    po.b.appendChild(fieldText('Subtítulo','portada.subtitulo','textarea'));
+    po.b.appendChild(imageListBlock('Fotos de la portada (se deslizan solas)','portada.fotos'));
+    cont.appendChild(po.s);
+
+    // INTRODUCCION
+    var intro=sec('&#10024;','Introducción',open());
+    intro.b.appendChild(fieldText('Frase principal','intro.frase','textarea'));
+    for(var i=0;i<4;i++){ var bl=el('div','bloque'); var t=el('h3'); t.textContent='Destacado '+(i+1); bl.appendChild(t); var g=el('div','grid2'); g.appendChild(fieldText('Número','intro.destacados.'+i+'.numero','text')); g.appendChild(fieldText('Texto','intro.destacados.'+i+'.texto','text')); bl.appendChild(g); intro.b.appendChild(bl); }
+    cont.appendChild(intro.s);
+
+    // HOSPEDAJE
+    var hosp=sec('&#128716;','Hospedaje',open());
+    hosp.b.appendChild(fieldText('Título','hospedaje.titulo','text'));
+    hosp.b.appendChild(fieldText('Subtítulo','hospedaje.subtitulo','textarea'));
+    hosp.b.appendChild(fieldText('Nota (bajo las habitaciones)','hospedaje.nota','text'));
+    (CURRENT.hospedaje.habitaciones||[]).forEach(function(h,i){
+      var bl=el('div','bloque'); var t=el('h3'); t.textContent='Habitación '+(i+1); bl.appendChild(t);
+      bl.appendChild(fieldText('Nombre','hospedaje.habitaciones.'+i+'.nombre','text'));
+      bl.appendChild(fieldText('Descripción','hospedaje.habitaciones.'+i+'.descripcion','textarea'));
+      bl.appendChild(imageListBlock('Fotos de la habitación','hospedaje.habitaciones.'+i+'.fotos'));
+      if(h.tarifas){
+        var g=el('div','grid2');
+        g.appendChild(fieldText('Tarifa L-V (COP)','hospedaje.habitaciones.'+i+'.tarifas.lun_vie','money'));
+        g.appendChild(fieldText('Tarifa S-D (COP)','hospedaje.habitaciones.'+i+'.tarifas.sab_dom','money'));
+        bl.appendChild(g);
+        bl.appendChild(fieldText('Tarifa temporada alta (COP)','hospedaje.habitaciones.'+i+'.tarifas.temporada_alta','money'));
+      } else {
+        bl.appendChild(fieldText('Nota de tarifa','hospedaje.habitaciones.'+i+'.nota_tarifa','text'));
+      }
+      hosp.b.appendChild(bl);
+    });
+    cont.appendChild(hosp.s);
+
+    // DIA DE SOL
+    var dds=sec('&#9728;&#65039;','Día de sol',open());
+    dds.b.appendChild(fieldText('Título','dia_de_sol.titulo','text'));
+    dds.b.appendChild(fieldText('Descripción','dia_de_sol.descripcion','textarea'));
+    dds.b.appendChild(fieldImageSingle('Foto','dia_de_sol.foto'));
+    dds.b.appendChild(stringListBlock('Servicios (agrega o quita)','dia_de_sol.servicios'));
+    [0,1,2].forEach(function(i){ var bl=el('div','bloque'); var t=el('h3'); t.textContent='Plan '+['A','B','C'][i]; bl.appendChild(t);
+      bl.appendChild(fieldText('Nombre','dia_de_sol.planes.'+i+'.nombre','text'));
+      bl.appendChild(fieldText('Incluye','dia_de_sol.planes.'+i+'.incluye','text'));
+      var g=el('div','grid2'); g.appendChild(fieldText('En semana (COP)','dia_de_sol.planes.'+i+'.semana','money')); g.appendChild(fieldText('Fin de semana (COP)','dia_de_sol.planes.'+i+'.finde','money')); bl.appendChild(g);
+      bl.appendChild(fieldText('Puente festivo (COP)','dia_de_sol.planes.'+i+'.puente','money'));
+      dds.b.appendChild(bl);
+    });
+    cont.appendChild(dds.s);
+
+    // PLANES ESPECIALES
+    var pe=sec('&#127873;','Planes especiales',open());
+    pe.b.appendChild(fieldText('Título de la sección','planes_especiales.titulo','text'));
+    pe.b.appendChild(fieldText('Subtítulo','planes_especiales.subtitulo','textarea'));
+    pe.b.appendChild(plansBlock());
+    cont.appendChild(pe.s);
+
+    // PROMOCIONES
+    var promo=sec('&#127991;&#65039;','Promociones',open());
+    promo.b.appendChild(fieldText('Título','promociones.titulo','text'));
+    promo.b.appendChild(fieldText('Subtítulo','promociones.subtitulo','textarea'));
+    [0,1].forEach(function(i){ var bl=el('div','bloque'); var t=el('h3'); t.textContent='Promoción '+(i+1); bl.appendChild(t); bl.appendChild(fieldText('Título','promociones.items.'+i+'.titulo','text')); bl.appendChild(fieldText('Texto','promociones.items.'+i+'.texto','text')); promo.b.appendChild(bl); });
+    cont.appendChild(promo.s);
+
+    // GALERIA
+    var gal=sec('&#128247;','Galería',open());
+    gal.b.appendChild(fieldText('Título','galeria.titulo','text'));
+    (CURRENT.galeria&&CURRENT.galeria.fotos||[]).forEach(function(_,i){ var bl=el('div','bloque'); var t=el('h3'); t.textContent='Foto '+(i+1); bl.appendChild(t); bl.appendChild(fieldImageSingle('Foto','galeria.fotos.'+i+'.foto')); bl.appendChild(fieldText('Texto','galeria.fotos.'+i+'.texto','text')); gal.b.appendChild(bl); });
+    cont.appendChild(gal.s);
+
+    // EVENTOS
+    var ev=sec('&#127881;','Eventos',open());
+    ev.b.appendChild(fieldText('Título','eventos.titulo','text'));
+    ev.b.appendChild(fieldText('Descripción','eventos.descripcion','textarea'));
+    ev.b.appendChild(fieldImageSingle('Foto','eventos.foto'));
+    cont.appendChild(ev.s);
+
+    // PREGUNTAS
+    var pr=sec('&#10067;','Preguntas frecuentes',open());
+    (CURRENT.preguntas||[]).forEach(function(_,i){ var bl=el('div','bloque'); var t=el('h3'); t.textContent='Pregunta '+(i+1); bl.appendChild(t); bl.appendChild(fieldText('Pregunta','preguntas.'+i+'.p','text')); bl.appendChild(fieldText('Respuesta','preguntas.'+i+'.r','textarea')); pr.b.appendChild(bl); });
+    cont.appendChild(pr.s);
+
+    // LLEGAR
+    var ll=sec('&#128205;','Cómo llegar',open());
+    ll.b.appendChild(fieldText('Título','llegar.titulo','text'));
+    ll.b.appendChild(fieldText('Dirección','llegar.direccion','text'));
+    ll.b.appendChild(fieldText('Enlace de Google Maps','llegar.maps','text'));
+    ll.b.appendChild(fieldText('En carro','llegar.en_carro','textarea'));
+    ll.b.appendChild(fieldText('En bus','llegar.en_bus','textarea'));
+    cont.appendChild(ll.s);
+
+    // render de listas dinamicas (ya montadas en el DOM)
+    _pending.forEach(function(fn){ fn(); }); _pending=[];
+  }
+
+  /* ---------- recoger ---------- */
+  function collectForm(){
+    var datos=deepClone(CURRENT);
+    document.querySelectorAll('[data-path]').forEach(function(e){
+      var path=e.getAttribute('data-path'),type=e.getAttribute('data-type'),v;
+      if(type==='image'){ v=e.dataset.url||getPath(datos,path)||''; }
+      else { v=e.value; if(type==='money'){ v=parseInt(String(v).replace(/[^0-9]/g,''),10); if(isNaN(v))v=0; } }
+      setPath(datos,path,v);
+    });
+    if(datos.portada&&Array.isArray(datos.portada.fotos)&&datos.portada.fotos.length) datos.portada.foto=datos.portada.fotos[0];
+    (datos.hospedaje&&datos.hospedaje.habitaciones||[]).forEach(function(h){ if(Array.isArray(h.fotos)&&h.fotos.length) h.foto=h.fotos[0]; });
+    return datos;
   }
 
   /* ---------- guardar ---------- */
   function guardar(){
-    var btn=document.getElementById('btn-guardar');
-    btn.disabled=true; var prev=btn.textContent; btn.textContent='Guardando…';
+    var btn=document.getElementById('btn-guardar'); btn.disabled=true; var prev=btn.textContent; btn.textContent='Guardando…';
     var datos=collectForm();
-    sb.from('paginas').update({datos:datos, actualizado:new Date().toISOString()}).eq('slug',SLUG).then(function(res){
+    sb.from('paginas').update({datos:datos,actualizado:new Date().toISOString()}).eq('slug',SLUG).then(function(res){
       btn.disabled=false; btn.textContent=prev;
       if(res.error){ toast('Error al guardar: '+res.error.message,false); return; }
-      CURRENT=datos;
-      toast('Cambios guardados ✓',true);
-    }).catch(function(e){ btn.disabled=false; btn.textContent=prev; toast('Error de conexión al guardar',false); });
+      CURRENT=datos; toast('Cambios guardados ✓',true);
+    }).catch(function(){ btn.disabled=false; btn.textContent=prev; toast('Error de conexión al guardar',false); });
   }
 
-  /* ---------- cargar propiedades y contenido ---------- */
-  function cargarPropiedades(){
-    return sb.from('paginas').select('slug,nombre').order('nombre').then(function(res){
-      var sel=document.getElementById('selector-propiedad');
-      sel.innerHTML='';
-      (res.data||[]).forEach(function(row){
-        var op=document.createElement('option'); op.value=row.slug; op.textContent=row.nombre; sel.appendChild(op);
-      });
-      if(res.data&&res.data.length){ SLUG=res.data[0].slug; sel.value=SLUG; }
-    });
-  }
-  function cargarContenido(){
-    document.getElementById('cargando').style.display='block';
-    document.getElementById('form').innerHTML='';
-    return sb.from('paginas').select('datos').eq('slug',SLUG).single().then(function(res){
-      document.getElementById('cargando').style.display='none';
-      if(res.error||!res.data){ toast('No se pudo cargar el contenido',false); return; }
-      buildForm(res.data.datos);
-    });
-  }
+  var toastT=null;
+  function toast(msg,ok){ var e=document.getElementById('toast'); e.textContent=msg; e.className='show '+(ok?'ok':'err'); if(toastT)clearTimeout(toastT); toastT=setTimeout(function(){ e.className=''; },2600); }
 
-  /* ---------- sesión / login ---------- */
-  function mostrarPanel(){
-    document.getElementById('login').style.display='none';
-    document.getElementById('panel').style.display='block';
-    cargarPropiedades().then(cargarContenido);
-  }
-  function mostrarLogin(){
-    document.getElementById('panel').style.display='none';
-    document.getElementById('login').style.display='flex';
-  }
+  function cargarPropiedades(){ return sb.from('paginas').select('slug,nombre').order('nombre').then(function(res){ var sel=document.getElementById('selector-propiedad'); sel.innerHTML=''; (res.data||[]).forEach(function(r){ var o=document.createElement('option'); o.value=r.slug; o.textContent=r.nombre; sel.appendChild(o); }); if(res.data&&res.data.length){ SLUG=res.data[0].slug; sel.value=SLUG; } }); }
+  function cargarContenido(){ document.getElementById('cargando').style.display='block'; document.getElementById('form').innerHTML=''; return sb.from('paginas').select('datos').eq('slug',SLUG).single().then(function(res){ document.getElementById('cargando').style.display='none'; if(res.error||!res.data){ toast('No se pudo cargar el contenido',false); return; } buildForm(res.data.datos); }); }
+  function mostrarPanel(){ document.getElementById('login').style.display='none'; document.getElementById('panel').style.display='block'; cargarPropiedades().then(cargarContenido); }
+  function mostrarLogin(){ document.getElementById('panel').style.display='none'; document.getElementById('login').style.display='flex'; }
 
   function init(){
-    if(!window.supabase||!window.supabase.createClient){ return; } // en pruebas sin red
-    sb=window.supabase.createClient(SUPA_URL, SUPA_KEY);
-
-    document.getElementById('login-form').addEventListener('submit',function(e){
-      e.preventDefault();
-      var err=document.getElementById('login-error'); err.style.display='none';
+    if(!window.supabase||!window.supabase.createClient){ return; }
+    sb=window.supabase.createClient(SUPA_URL,SUPA_KEY);
+    document.getElementById('login-form').addEventListener('submit',function(ev){
+      ev.preventDefault(); var err=document.getElementById('login-error'); err.style.display='none';
       var btn=document.getElementById('btn-login'); btn.disabled=true; btn.textContent='Entrando…';
-      var email=document.getElementById('email').value.trim();
-      var pass=document.getElementById('password').value;
-      sb.auth.signInWithPassword({email:email,password:pass}).then(function(res){
+      sb.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value}).then(function(res){
         btn.disabled=false; btn.textContent='Entrar';
         if(res.error){ err.textContent='Correo o contraseña incorrectos.'; err.style.display='block'; return; }
         mostrarPanel();
       }).catch(function(){ btn.disabled=false; btn.textContent='Entrar'; err.textContent='Error de conexión.'; err.style.display='block'; });
     });
-
     document.getElementById('btn-guardar').addEventListener('click',guardar);
     document.getElementById('btn-salir').addEventListener('click',function(){ sb.auth.signOut().then(mostrarLogin); });
     document.getElementById('selector-propiedad').addEventListener('change',function(e){ SLUG=e.target.value; cargarContenido(); });
-
-    sb.auth.getSession().then(function(res){
-      if(res.data&&res.data.session){ mostrarPanel(); } else { mostrarLogin(); }
-    });
+    sb.auth.getSession().then(function(res){ if(res.data&&res.data.session){ mostrarPanel(); } else { mostrarLogin(); } });
   }
-
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',init); } else { init(); }
 
-  /* ---------- expuesto para pruebas ---------- */
-  window.__panel={getPath:getPath,setPath:setPath,buildForm:buildForm,collectForm:collectForm,deepClone:deepClone,FORM:FORM};
+  window.__panel={getPath:getPath,setPath:setPath,deepClone:deepClone,buildForm:buildForm,collectForm:collectForm,renderStringList:renderStringList,renderImageList:renderImageList,renderPlans:renderPlans,getCurrent:function(){return CURRENT;}};
 })();
 </script>
 </body>
