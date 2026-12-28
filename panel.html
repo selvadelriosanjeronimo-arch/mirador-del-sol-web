@@ -277,7 +277,7 @@
       var del=el('button','sl-del'); del.type='button'; del.style.width='auto'; del.style.padding='6px 12px'; del.innerHTML='&#10005; Quitar';
       del.onclick=function(){ pe.items.splice(idx,1); renderPlans(); };
       head.appendChild(del); card.appendChild(head);
-      card.appendChild(fieldLive('Nombre',it,'nombre','text'));
+      card.appendChild(fieldLive('Título del plan',it,'nombre','text'));
       card.appendChild(fieldLive('Descripción',it,'descripcion','textarea'));
       card.appendChild(fieldLive('Precio (COP, deja 0 si no aplica)',it,'precio','money'));
       card.appendChild(liveImage('Foto del plan',it));
@@ -303,6 +303,7 @@
     if(!CURRENT.portada) CURRENT.portada={};
     if(!Array.isArray(CURRENT.portada.fotos)) CURRENT.portada.fotos = CURRENT.portada.foto?[CURRENT.portada.foto]:[];
     (CURRENT.hospedaje&&CURRENT.hospedaje.habitaciones||[]).forEach(function(h){ if(!Array.isArray(h.fotos)) h.fotos=h.foto?[h.foto]:[]; });
+    if(CURRENT.dia_de_sol && !Array.isArray(CURRENT.dia_de_sol.fotos)) CURRENT.dia_de_sol.fotos = CURRENT.dia_de_sol.foto?[CURRENT.dia_de_sol.foto]:[];
     if(!CURRENT.planes_especiales) CURRENT.planes_especiales={titulo:'Planes especiales',subtitulo:'',items:[]};
     if(!Array.isArray(CURRENT.planes_especiales.items)) CURRENT.planes_especiales.items=[];
 
@@ -341,15 +342,11 @@
       bl.appendChild(fieldText('Descripción','hospedaje.habitaciones.'+i+'.descripcion','textarea'));
       bl.appendChild(imageListBlock('Fotos de la habitación','hospedaje.habitaciones.'+i+'.fotos'));
       bl.appendChild(videoListBlock('Videos de la habitación','hospedaje.habitaciones.'+i+'.videos'));
-      if(h.tarifas){
-        var g=el('div','grid2');
-        g.appendChild(fieldText('Tarifa L-V (COP)','hospedaje.habitaciones.'+i+'.tarifas.lun_vie','money'));
-        g.appendChild(fieldText('Tarifa S-D (COP)','hospedaje.habitaciones.'+i+'.tarifas.sab_dom','money'));
-        bl.appendChild(g);
-        bl.appendChild(fieldText('Tarifa temporada alta (COP)','hospedaje.habitaciones.'+i+'.tarifas.temporada_alta','money'));
-      } else {
-        bl.appendChild(fieldText('Nota de tarifa','hospedaje.habitaciones.'+i+'.nota_tarifa','text'));
-      }
+      var g=el('div','grid2');
+      g.appendChild(fieldText('Tarifa L-V (COP)','hospedaje.habitaciones.'+i+'.tarifas.lun_vie','money'));
+      g.appendChild(fieldText('Tarifa S-D (COP)','hospedaje.habitaciones.'+i+'.tarifas.sab_dom','money'));
+      bl.appendChild(g);
+      bl.appendChild(fieldText('Tarifa temporada alta (COP)','hospedaje.habitaciones.'+i+'.tarifas.temporada_alta','money'));
       hosp.b.appendChild(bl);
     });
     cont.appendChild(hosp.s);
@@ -358,7 +355,7 @@
     var dds=sec('&#9728;&#65039;','Día de sol',open());
     dds.b.appendChild(fieldText('Título','dia_de_sol.titulo','text'));
     dds.b.appendChild(fieldText('Descripción','dia_de_sol.descripcion','textarea'));
-    dds.b.appendChild(fieldImageSingle('Foto','dia_de_sol.foto'));
+    dds.b.appendChild(imageListBlock('Fotos (varias, se ven en carrusel)','dia_de_sol.fotos'));
     dds.b.appendChild(stringListBlock('Servicios (agrega o quita)','dia_de_sol.servicios'));
     dds.b.appendChild(videoFieldSingle('Video "Mira el plan día de sol" (MP4)','dia_de_sol.video'));
     [0,1,2].forEach(function(i){ var bl=el('div','bloque'); var t=el('h3'); t.textContent='Plan '+['A','B','C'][i]; bl.appendChild(t);
@@ -426,6 +423,7 @@
     });
     if(datos.portada&&Array.isArray(datos.portada.fotos)&&datos.portada.fotos.length) datos.portada.foto=datos.portada.fotos[0];
     (datos.hospedaje&&datos.hospedaje.habitaciones||[]).forEach(function(h){ if(Array.isArray(h.fotos)&&h.fotos.length) h.foto=h.fotos[0]; });
+    if(datos.dia_de_sol&&Array.isArray(datos.dia_de_sol.fotos)&&datos.dia_de_sol.fotos.length) datos.dia_de_sol.foto=datos.dia_de_sol.fotos[0];
     return datos;
   }
 
