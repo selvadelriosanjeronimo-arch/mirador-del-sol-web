@@ -125,8 +125,14 @@
 
   /* ---------- subida de imagenes ---------- */
   function uploadTo(file,cb){
-    if(file.size>5*1024*1024){ toast('La imagen supera 5 MB',false); cb(null); return; }
-    toast('Subiendo imagen…',true);
+    var isVid=/^video\//.test(file.type)||/\.(mp4|mov|webm|m4v)$/i.test(file.name);
+    if(isVid){
+      if(!/mp4/i.test(file.type) && !/\.mp4$/i.test(file.name)){ toast('El video debe ser MP4 (los .MOV del iPhone no sirven)',false); cb(null); return; }
+      if(file.size>60*1024*1024){ toast('El video supera 60 MB; comprímelo antes',false); cb(null); return; }
+    } else {
+      if(file.size>6*1024*1024){ toast('La imagen supera 6 MB',false); cb(null); return; }
+    }
+    toast('Subiendo '+(isVid?'video':'imagen')+'… puede tardar',true);
     var ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
     var nombre=SLUG+'/'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.'+ext;
     sb.storage.from(BUCKET).upload(nombre,file,{upsert:true,contentType:file.type}).then(function(res){
@@ -174,6 +180,47 @@
     var add=el('label','il-add'); add.innerHTML='+ Foto';
     var f=el('input'); f.type='file'; f.accept='image/*'; f.multiple=true; f.style.display='none';
     f.onchange=function(e){ var files=e.target.files; Array.prototype.forEach.call(files,function(file){ uploadTo(file,function(url){ if(url){ arr.push(url); renderImageList(arrayPath); } }); }); };
+    add.appendChild(f); cont.appendChild(add);
+  }
+
+  /* ---------- video único (portada / secciones) ---------- */
+  function videoFieldSingle(label,path){
+    var outer=el('div');
+    var wrap=el('div','img-field');
+    var box=el('div'); box.style.cssText='width:150px;height:84px;border-radius:8px;border:1px solid var(--linea);background:#000;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center';
+    function paint(){ var u=getPath(CURRENT,path); box.innerHTML = u ? '<video src="'+u+'" style="width:100%;height:100%;object-fit:cover" muted playsinline></video>' : 'Sin video'; }
+    paint();
+    var ctrl=el('div','img-ctrl'); var lab=el('label'); lab.textContent=label; lab.style.cssText='display:block;font-size:13px;color:var(--gris);margin-bottom:6px;font-weight:500';
+    var file=el('input'); file.type='file'; file.accept='video/mp4';
+    file.onchange=function(){ if(file.files[0]) uploadTo(file.files[0],function(url){ if(url){ setPath(CURRENT,path,url); paint(); } }); };
+    var rm=el('button'); rm.type='button'; rm.textContent='Quitar video'; rm.style.cssText='margin-top:8px;background:#fff;border:1px solid var(--linea);border-radius:8px;color:#C0392B;padding:7px 12px;cursor:pointer;font-size:13px';
+    rm.onclick=function(){ setPath(CURRENT,path,''); paint(); };
+    ctrl.appendChild(lab); ctrl.appendChild(file); ctrl.appendChild(rm);
+    wrap.appendChild(box); wrap.appendChild(ctrl); outer.appendChild(wrap);
+    var hint=el('div','hint'); hint.textContent='Solo MP4 y liviano. Los videos del iPhone (.MOV) no sirven directo; conviértelos a MP4 primero.'; outer.appendChild(hint);
+    return outer;
+  }
+
+  /* ---------- lista de videos (habitaciones) ---------- */
+  function videoListBlock(label,arrayPath){
+    var box=el('div'); var lab=el('div','il-label'); lab.textContent=label; box.appendChild(lab);
+    var cont=el('div','il'); cont.id='vl_'+cssId(arrayPath); box.appendChild(cont);
+    var hint=el('div','hint'); hint.textContent='Solo MP4 y livianos. Se verán junto con las fotos al abrir la habitación.'; box.appendChild(hint);
+    _pending.push(function(){ renderVideoList(arrayPath); });
+    return box;
+  }
+  function renderVideoList(arrayPath){
+    var arr=getPath(CURRENT,arrayPath); if(!Array.isArray(arr)){ arr=[]; setPath(CURRENT,arrayPath,arr); }
+    var cont=document.getElementById('vl_'+cssId(arrayPath)); if(!cont) return; cont.innerHTML='';
+    arr.forEach(function(url,idx){
+      var cell=el('div','il-cell'); cell.innerHTML='<video src="'+url+'" style="width:100%;height:100%;object-fit:cover" muted playsinline></video>';
+      var del=el('button','il-del'); del.type='button'; del.innerHTML='&#10005;';
+      del.onclick=function(){ arr.splice(idx,1); renderVideoList(arrayPath); };
+      cell.appendChild(del); cont.appendChild(cell);
+    });
+    var add=el('label','il-add'); add.innerHTML='+ Video';
+    var f=el('input'); f.type='file'; f.accept='video/mp4'; f.multiple=true; f.style.display='none';
+    f.onchange=function(e){ Array.prototype.forEach.call(e.target.files,function(file){ uploadTo(file,function(url){ if(url){ arr.push(url); renderVideoList(arrayPath); } }); }); };
     add.appendChild(f); cont.appendChild(add);
   }
 
@@ -273,6 +320,7 @@
     po.b.appendChild(fieldText('Título','portada.titulo','text'));
     po.b.appendChild(fieldText('Subtítulo','portada.subtitulo','textarea'));
     po.b.appendChild(imageListBlock('Fotos de la portada (se deslizan solas)','portada.fotos'));
+    po.b.appendChild(videoFieldSingle('Video de portada (se reproduce primero y luego pasan las fotos)','portada.video'));
     cont.appendChild(po.s);
 
     // INTRODUCCION
@@ -286,11 +334,13 @@
     hosp.b.appendChild(fieldText('Título','hospedaje.titulo','text'));
     hosp.b.appendChild(fieldText('Subtítulo','hospedaje.subtitulo','textarea'));
     hosp.b.appendChild(fieldText('Nota (bajo las habitaciones)','hospedaje.nota','text'));
+    hosp.b.appendChild(videoFieldSingle('Video "Conoce el alojamiento" (MP4)','hospedaje.video'));
     (CURRENT.hospedaje.habitaciones||[]).forEach(function(h,i){
       var bl=el('div','bloque'); var t=el('h3'); t.textContent='Habitación '+(i+1); bl.appendChild(t);
       bl.appendChild(fieldText('Nombre','hospedaje.habitaciones.'+i+'.nombre','text'));
       bl.appendChild(fieldText('Descripción','hospedaje.habitaciones.'+i+'.descripcion','textarea'));
       bl.appendChild(imageListBlock('Fotos de la habitación','hospedaje.habitaciones.'+i+'.fotos'));
+      bl.appendChild(videoListBlock('Videos de la habitación','hospedaje.habitaciones.'+i+'.videos'));
       if(h.tarifas){
         var g=el('div','grid2');
         g.appendChild(fieldText('Tarifa L-V (COP)','hospedaje.habitaciones.'+i+'.tarifas.lun_vie','money'));
@@ -310,6 +360,7 @@
     dds.b.appendChild(fieldText('Descripción','dia_de_sol.descripcion','textarea'));
     dds.b.appendChild(fieldImageSingle('Foto','dia_de_sol.foto'));
     dds.b.appendChild(stringListBlock('Servicios (agrega o quita)','dia_de_sol.servicios'));
+    dds.b.appendChild(videoFieldSingle('Video "Mira el plan día de sol" (MP4)','dia_de_sol.video'));
     [0,1,2].forEach(function(i){ var bl=el('div','bloque'); var t=el('h3'); t.textContent='Plan '+['A','B','C'][i]; bl.appendChild(t);
       bl.appendChild(fieldText('Nombre','dia_de_sol.planes.'+i+'.nombre','text'));
       bl.appendChild(fieldText('Incluye','dia_de_sol.planes.'+i+'.incluye','text'));
@@ -416,7 +467,7 @@
   }
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',init); } else { init(); }
 
-  window.__panel={getPath:getPath,setPath:setPath,deepClone:deepClone,buildForm:buildForm,collectForm:collectForm,renderStringList:renderStringList,renderImageList:renderImageList,renderPlans:renderPlans,getCurrent:function(){return CURRENT;}};
+  window.__panel={getPath:getPath,setPath:setPath,deepClone:deepClone,buildForm:buildForm,collectForm:collectForm,renderStringList:renderStringList,renderImageList:renderImageList,renderVideoList:renderVideoList,renderPlans:renderPlans,getCurrent:function(){return CURRENT;}};
 })();
 </script>
 </body>

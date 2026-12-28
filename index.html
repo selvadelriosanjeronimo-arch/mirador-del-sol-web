@@ -148,7 +148,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 <p style="margin: 32px 0 0; font-size: 15px; color: #545E78" data-c="hospedaje.nota">Tarifas de la web actual, pendientes de confirmar.</p>
 <div style="margin-top: 56px; text-align: center">
 <h3 style="margin: 0 0 20px; font-family: Marcellus, Georgia, serif; font-weight: 400; font-size: clamp(24px, 3vw, 30px); line-height: 1.15">Conoce el alojamiento</h3>
-<video controls playsinline preload="none" poster="video/alojamiento-poster.jpg" style="width: 100%; max-width: 330px; aspect-ratio: 9 / 16; border-radius: 12px; box-shadow: 0 16px 44px rgba(22,36,79,.20); background: #000; object-fit: cover">
+<video data-cv="hospedaje.video" controls playsinline preload="none" poster="video/alojamiento-poster.jpg" style="width: 100%; max-width: 330px; aspect-ratio: 9 / 16; border-radius: 12px; box-shadow: 0 16px 44px rgba(22,36,79,.20); background: #000; object-fit: cover">
 <source src="video/alojamiento.mp4" type="video/mp4">
 Tu navegador no puede reproducir este video.
 </video>
@@ -181,7 +181,7 @@ Tu navegador no puede reproducir este video.
 </tbody></table></div>
 <div style="flex: 1 1 100%; min-width: 0; text-align: center; margin-top: 24px">
 <h3 style="margin: 0 0 20px; font-family: Marcellus, Georgia, serif; font-weight: 400; font-size: clamp(24px, 3vw, 30px); line-height: 1.15">Mira el plan día de sol</h3>
-<video controls playsinline preload="none" poster="video/planes-dia-sol-poster.jpg" style="width: 100%; max-width: 330px; aspect-ratio: 9 / 16; border-radius: 12px; box-shadow: 0 16px 44px rgba(22,36,79,.20); background: #000; object-fit: cover">
+<video data-cv="dia_de_sol.video" controls playsinline preload="none" poster="video/planes-dia-sol-poster.jpg" style="width: 100%; max-width: 330px; aspect-ratio: 9 / 16; border-radius: 12px; box-shadow: 0 16px 44px rgba(22,36,79,.20); background: #000; object-fit: cover">
 <source src="video/planes-dia-sol.mp4" type="video/mp4">
 Tu navegador no puede reproducir este video.
 </video>
@@ -319,34 +319,73 @@ function fill(d){
 }
 
 /* ===== v2: carruseles, lightbox, planes especiales ===== */
-var _heroTimer=null,_roomTimers=[];
+var _heroTimer=null,_heroVidWatch=null,_roomTimers=[];
 function _imgs(arr,fb){ return (arr&&arr.length)?arr.slice():(fb?[fb]:[]); }
-function heroCarousel(fotos){
+function _gp(o,p){ return p.split('.').reduce(function(a,k){ return a==null?undefined:a[k]; },o); }
+/* Portada: reproduce el video y luego van pasando las fotos, en bucle */
+function heroMedia(videoUrl, fotos){
   var base=document.querySelector('[data-c="portada.foto"]'); if(!base) return;
   var cont=base.parentElement;
-  cont.querySelectorAll('.hero-extra').forEach(function(e){e.remove();});
-  if(_heroTimer){clearInterval(_heroTimer);_heroTimer=null;}
-  if(!fotos.length) return;
-  base.style.transition='opacity 1.2s ease'; base.src=fotos[0];
-  var layers=[base];
-  for(var k=1;k<fotos.length;k++){
-    var l=base.cloneNode(false); l.className='hero-extra';
-    l.removeAttribute('data-c'); l.removeAttribute('data-img');
-    l.src=fotos[k]; l.style.opacity='0'; l.style.transition='opacity 1.2s ease';
-    cont.insertBefore(l, base.nextSibling); layers.push(l);
+  cont.querySelectorAll('.hero-extra,.hero-vid').forEach(function(e){e.remove();});
+  if(_heroTimer){clearTimeout(_heroTimer);_heroTimer=null;}
+  if(_heroVidWatch){clearTimeout(_heroVidWatch);_heroVidWatch=null;}
+  var anchor=base.nextSibling;
+  var slides=[];
+  if(videoUrl){
+    var vid=document.createElement('video');
+    vid.className='hero-vid'; vid.muted=true; vid.setAttribute('muted',''); vid.defaultMuted=true;
+    vid.playsInline=true; vid.setAttribute('playsinline',''); vid.preload='auto';
+    if(fotos.length) vid.poster=fotos[0];
+    vid.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease';
+    var sc=document.createElement('source'); sc.src=videoUrl; sc.type='video/mp4'; vid.appendChild(sc);
+    cont.insertBefore(vid, anchor); slides.push({el:vid,vid:true});
   }
-  layers.forEach(function(l,i){ l.style.opacity=i===0?'1':'0'; });
-  if(fotos.length<2) return;
+  if(fotos.length){
+    base.style.transition='opacity 1s ease'; base.src=fotos[0]; base.style.opacity='0';
+    slides.push({el:base,vid:false});
+    for(var k=1;k<fotos.length;k++){
+      var l=base.cloneNode(false); l.className='hero-extra';
+      l.removeAttribute('data-c'); l.removeAttribute('data-img');
+      l.src=fotos[k]; l.style.opacity='0'; l.style.transition='opacity 1s ease';
+      cont.insertBefore(l, anchor); slides.push({el:l,vid:false});
+    }
+  }
+  if(!slides.length) return;
   var idx=0;
-  _heroTimer=setInterval(function(){ layers[idx].style.opacity='0'; idx=(idx+1)%layers.length; layers[idx].style.opacity='1'; },5000);
+  function clearT(){ if(_heroTimer){clearTimeout(_heroTimer);_heroTimer=null;} if(_heroVidWatch){clearTimeout(_heroVidWatch);_heroVidWatch=null;} }
+  function next(){ idx=(idx+1)%slides.length; show(idx); }
+  function show(i){
+    idx=i;
+    slides.forEach(function(s,j){ s.el.style.opacity=j===i?'1':'0'; if(s.vid&&j!==i){ try{s.el.pause();}catch(e){} } });
+    clearT();
+    var s=slides[i];
+    if(s.vid){
+      s.el.onended=function(){ next(); };
+      s.el.onerror=function(){ if(slides.length>1) next(); };
+      if(slides.length<2){ s.el.loop=true; }
+      try{ s.el.currentTime=0; }catch(e){}
+      var pr=s.el.play(); if(pr&&pr.catch) pr.catch(function(){ if(slides.length>1) _heroTimer=setTimeout(next,5000); });
+      if(slides.length>1){ var dur=(s.el.duration&&isFinite(s.el.duration))?s.el.duration:26; _heroVidWatch=setTimeout(next,(dur+2)*1000); }
+    } else if(slides.length>1){
+      _heroTimer=setTimeout(next,5000);
+    }
+  }
+  show(0);
+}
+function _roomMedia(h){
+  var items=[];
+  _imgs(h.fotos, h.foto).forEach(function(u){ if(u) items.push({t:'img',src:u}); });
+  ((h&&h.videos)||[]).forEach(function(u){ if(u) items.push({t:'vid',src:u}); });
+  return items;
 }
 function roomsCarousel(d){
   _roomTimers.forEach(function(t){clearInterval(t);}); _roomTimers=[];
   var habs=(d.hospedaje&&d.hospedaje.habitaciones)||[];
   for(var i=0;i<habs.length;i++){ (function(i){
     var img=document.querySelector('[data-c="hospedaje.habitaciones.'+i+'.foto"]'); if(!img) return;
-    var fotos=_imgs(habs[i].fotos, habs[i].foto); if(!fotos.length) return;
-    img.src=fotos[0];
+    var items=_roomMedia(habs[i]); if(!items.length) return;
+    var fotos=items.filter(function(m){return m.t==='img';}).map(function(m){return m.src;});
+    if(fotos.length) img.src=fotos[0];
     var media=img.parentElement;
     if(!media.classList.contains('room-media')){
       media=document.createElement('div'); media.className='room-media';
@@ -355,19 +394,30 @@ function roomsCarousel(d){
       var badge=document.createElement('div'); badge.className='room-count'; media.appendChild(badge);
     }
     var badge=media.querySelector('.room-count');
-    badge.textContent='\uD83D\uDCF7 '+fotos.length; badge.style.display=fotos.length>1?'flex':'none';
-    media.onclick=function(){ openLightbox(fotos,0); };
+    var hasVid=items.some(function(m){return m.t==='vid';});
+    badge.innerHTML=(hasVid?'\u25B6':'\uD83D\uDCF7')+' '+items.length;
+    badge.style.display=items.length>1?'flex':'none';
+    media.onclick=function(){ openLightbox(items,0); };
     if(fotos.length>1){ var idx=0; var t=setInterval(function(){ idx=(idx+1)%fotos.length; img.src=fotos[idx]; },4000+i*700); _roomTimers.push(t); }
   })(i); }
 }
-var _lb={fotos:[],idx:0};
-function openLightbox(fotos,start){ if(!fotos||!fotos.length)return; _lb.fotos=fotos; _lb.idx=start||0; renderLb(); document.getElementById('lb').classList.add('open'); document.body.style.overflow='hidden'; }
-function closeLightbox(){ document.getElementById('lb').classList.remove('open'); document.body.style.overflow=''; }
-function lbMove(n){ _lb.idx=(_lb.idx+n+_lb.fotos.length)%_lb.fotos.length; renderLb(); }
+var _lb={items:[],idx:0};
+function _norm(arr){ return arr.map(function(m){ return (typeof m==='string')?{t:'img',src:m}:m; }); }
+function openLightbox(items,start){ items=_norm(items||[]); if(!items.length)return; _lb.items=items; _lb.idx=start||0; renderLb(); document.getElementById('lb').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeLightbox(){ var v=document.getElementById('lb-vid'); if(v){ try{v.pause();}catch(e){} } document.getElementById('lb').classList.remove('open'); document.body.style.overflow=''; }
+function lbMove(n){ _lb.idx=(_lb.idx+n+_lb.items.length)%_lb.items.length; renderLb(); }
 function renderLb(){
-  document.getElementById('lb-img').src=_lb.fotos[_lb.idx];
-  document.getElementById('lb-dots').innerHTML=_lb.fotos.map(function(_,i){return '<div class="lb-dot'+(i===_lb.idx?' act':'')+'"></div>';}).join('');
-  var m=_lb.fotos.length>1;
+  var it=_lb.items[_lb.idx]||{t:'img',src:''};
+  var img=document.getElementById('lb-img'), vid=document.getElementById('lb-vid');
+  if(it.t==='vid'){
+    img.style.display='none';
+    if(vid){ vid.style.display='block'; vid.src=it.src; try{vid.currentTime=0;}catch(e){} vid.play().catch(function(){}); }
+  } else {
+    if(vid){ try{vid.pause();}catch(e){} vid.style.display='none'; vid.removeAttribute('src'); }
+    img.style.display='block'; img.src=it.src;
+  }
+  document.getElementById('lb-dots').innerHTML=_lb.items.map(function(_,i){return '<div class="lb-dot'+(i===_lb.idx?' act':'')+'"></div>';}).join('');
+  var m=_lb.items.length>1;
   document.getElementById('lb-prev').style.display=m?'flex':'none';
   document.getElementById('lb-next').style.display=m?'flex':'none';
 }
@@ -397,12 +447,20 @@ function renderPlanes(pe,wa){
   }).join('');
   sec.style.display='block';
 }
+function applySectionVideos(d){
+  document.querySelectorAll('[data-cv]').forEach(function(v){
+    var val=_gp(d, v.getAttribute('data-cv'));
+    if(val){ var src=v.querySelector('source'); if(!src){ src=document.createElement('source'); src.type='video/mp4'; v.appendChild(src); } src.src=val; try{v.load();}catch(e){} }
+  });
+}
 function enhanceV2(d){
   if(!d)return;
   wireLightbox();
   var wa=(d.contacto&&d.contacto.whatsapp)||'573107314735';
-  heroCarousel(_imgs(d.portada&&d.portada.fotos, d.portada&&d.portada.foto));
+  var pv=(d.portada&&d.portada.video)||'video/portada.mp4';
+  heroMedia(pv, _imgs(d.portada&&d.portada.fotos, d.portada&&d.portada.foto));
   roomsCarousel(d);
+  applySectionVideos(d);
   renderPlanes(d.planes_especiales, wa);
 }
 
@@ -415,6 +473,7 @@ fetch(SUPA_URL+'/rest/v1/paginas?slug=eq.mirador&select=datos',{headers:{apikey:
 <button class="lb-close" id="lb-close" aria-label="Cerrar">&#10005;</button>
 <button class="lb-btn lb-prev" id="lb-prev" aria-label="Anterior">&#8249;</button>
 <img class="lb-img" id="lb-img" alt="">
+<video class="lb-img" id="lb-vid" controls playsinline style="display:none"></video>
 <button class="lb-btn lb-next" id="lb-next" aria-label="Siguiente">&#8250;</button>
 <div class="lb-dots" id="lb-dots"></div>
 </div>
