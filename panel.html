@@ -66,6 +66,13 @@
   .il-cell img{width:100%;height:100%;object-fit:cover;display:block}
   .il-del{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.65);border:none;color:#fff;font-size:12px;cursor:pointer}
   .il-add{width:104px;height:78px;border:2px dashed var(--naranja2);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--naranja);font-weight:600;font-size:13px;cursor:pointer;background:#fff7f2}
+  .il-cell{cursor:grab}
+  .il-cell.drag{opacity:.4}
+  .il-main{position:absolute;top:3px;left:3px;background:var(--verde);color:#fff;font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:5px;letter-spacing:.04em;text-transform:uppercase;z-index:2}
+  .il-move{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:2}
+  .il-move button{width:24px;height:20px;border:none;border-radius:4px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .il-move button:disabled{opacity:.3;cursor:default}
+  .il-hint-move{font-size:12px;color:var(--gris);margin:-8px 0 14px}
   /* lista de texto */
   .sl-row{display:flex;gap:8px;margin-bottom:8px}
   .sl-row input{flex:1;border:1px solid var(--linea);border-radius:8px;padding:10px 12px;font:500 15px 'Hanken Grotesk',sans-serif}
@@ -164,18 +171,30 @@
   function imageListBlock(label,arrayPath){
     var box=el('div'); var lab=el('div','il-label'); lab.textContent=label; box.appendChild(lab);
     var cont=el('div','il'); cont.id='il_'+cssId(arrayPath); box.appendChild(cont);
-    var hint=el('div','hint'); hint.textContent='La primera foto es la principal. Puedes subir varias; se verán en carrusel.'; box.appendChild(hint);
+    var hint=el('div','hint'); hint.textContent='La primera foto (marcada "Principal") es la que se ve de primera. Arrástralas, o usa las flechas ◀ ▶, para cambiar el orden.'; box.appendChild(hint);
     _pending.push(function(){ renderImageList(arrayPath); });
     return box;
   }
   function renderImageList(arrayPath){
     var arr=getPath(CURRENT,arrayPath); if(!Array.isArray(arr)){ arr=[]; setPath(CURRENT,arrayPath,arr); }
     var cont=document.getElementById('il_'+cssId(arrayPath)); if(!cont) return; cont.innerHTML='';
+    function move(from,to){ if(to<0||to>=arr.length||from===to) return; var x=arr.splice(from,1)[0]; arr.splice(to,0,x); renderImageList(arrayPath); }
     arr.forEach(function(url,idx){
-      var cell=el('div','il-cell'); var im=el('img'); im.src=url; cell.appendChild(im);
-      var del=el('button','il-del'); del.type='button'; del.innerHTML='&#10005;';
-      del.onclick=function(){ arr.splice(idx,1); renderImageList(arrayPath); };
-      cell.appendChild(del); cont.appendChild(cell);
+      var cell=el('div','il-cell'); cell.setAttribute('draggable','true');
+      var im=el('img'); im.src=url; im.draggable=false; cell.appendChild(im);
+      if(idx===0){ var pr=el('div','il-main'); pr.textContent='Principal'; cell.appendChild(pr); }
+      var del=el('button','il-del'); del.type='button'; del.title='Quitar'; del.innerHTML='&#10005;';
+      del.onclick=function(e){ e.stopPropagation(); arr.splice(idx,1); renderImageList(arrayPath); };
+      cell.appendChild(del);
+      var nav=el('div','il-move');
+      var lf=el('button'); lf.type='button'; lf.title='Mover a la izquierda'; lf.innerHTML='&#9664;'; lf.disabled=idx===0; lf.onclick=function(e){ e.stopPropagation(); move(idx,idx-1); };
+      var rt=el('button'); rt.type='button'; rt.title='Mover a la derecha'; rt.innerHTML='&#9654;'; rt.disabled=idx===arr.length-1; rt.onclick=function(e){ e.stopPropagation(); move(idx,idx+1); };
+      nav.appendChild(lf); nav.appendChild(rt); cell.appendChild(nav);
+      cell.addEventListener('dragstart',function(e){ try{e.dataTransfer.setData('text/plain',String(idx)); e.dataTransfer.effectAllowed='move';}catch(_){} cell.classList.add('drag'); });
+      cell.addEventListener('dragend',function(){ cell.classList.remove('drag'); });
+      cell.addEventListener('dragover',function(e){ e.preventDefault(); e.dataTransfer.dropEffect='move'; });
+      cell.addEventListener('drop',function(e){ e.preventDefault(); var from=parseInt(e.dataTransfer.getData('text/plain'),10); if(!isNaN(from)) move(from,idx); });
+      cont.appendChild(cell);
     });
     var add=el('label','il-add'); add.innerHTML='+ Foto';
     var f=el('input'); f.type='file'; f.accept='image/*'; f.multiple=true; f.style.display='none';
@@ -255,11 +274,18 @@
     campo.appendChild(inp); return campo;
   }
   function liveImage(label,obj){
-    var wrap=el('div','img-field'); var img=el('img'); img.src=obj.foto||'';
+    var outer=el('div');
+    var wrap=el('div','img-field');
+    var box=el('div'); box.style.cssText='width:120px;height:84px;border-radius:8px;border:1px solid var(--linea);background:#EEF1F6;display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:12px;overflow:hidden;flex:0 0 auto';
+    function paint(){ if(obj.foto){ box.innerHTML='<img src="'+obj.foto+'" style="width:100%;height:100%;object-fit:cover" alt="">'; } else { box.textContent='Sin foto'; } }
+    paint();
     var ctrl=el('div','img-ctrl'); var lab=el('label'); lab.textContent=label; lab.style.cssText='display:block;font-size:13px;color:var(--gris);margin-bottom:6px;font-weight:500';
     var file=el('input'); file.type='file'; file.accept='image/*';
-    file.onchange=function(){ if(file.files[0]) uploadTo(file.files[0],function(url){ if(url){ obj.foto=url; img.src=url; } }); };
-    ctrl.appendChild(lab); ctrl.appendChild(file); wrap.appendChild(img); wrap.appendChild(ctrl); return wrap;
+    file.onchange=function(){ if(file.files[0]) uploadTo(file.files[0],function(url){ if(url){ obj.foto=url; paint(); } }); };
+    var rm=el('button'); rm.type='button'; rm.textContent='Quitar foto'; rm.style.cssText='margin-top:8px;background:#fff;border:1px solid var(--linea);border-radius:8px;color:#C0392B;padding:6px 10px;cursor:pointer;font-size:13px';
+    rm.onclick=function(){ obj.foto=''; paint(); };
+    ctrl.appendChild(lab); ctrl.appendChild(file); ctrl.appendChild(rm);
+    wrap.appendChild(box); wrap.appendChild(ctrl); outer.appendChild(wrap); return outer;
   }
 
   /* ---------- planes especiales ---------- */
