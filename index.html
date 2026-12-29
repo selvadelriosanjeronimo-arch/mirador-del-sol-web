@@ -228,7 +228,7 @@ Tu navegador no puede reproducir este video.
 
 <section id="eventos" style="background: #F4F5F9">
 <div style="max-width: 1240px; margin: 0 auto; padding: clamp(52px, 8vw, 112px) clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-wrap: wrap-reverse; gap: 40px clamp(40px, 6vw, 88px); align-items: center">
-<div style="flex: 1 1 340px; min-width: 0"><h2 style="margin: 0; font-family: Marcellus, Georgia, serif; font-weight: 400; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.12" data-c="eventos.titulo">Eventos y celebraciones</h2><p style="margin: 14px 0 28px; max-width: 460px; color: #545E78" data-c="eventos.descripcion">Reúne a tu familia, tus amigos o tu empresa alrededor de la piscina. Cuéntanos la fecha y el número de invitados para preparar una cotización.</p><a href="https://wa.me/573107314735?text=Hola%2C%20quiero%20cotizar%20un%20evento%20en%20Mirador%20del%20Sol." data-wa data-msg="Hola, quiero cotizar un evento en Mirador del Sol." target="_blank" rel="noopener" style="min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 0 28px; border-radius: 2px; font-weight: 600; text-decoration: none; background: #C74E12; color: #FFFFFF">Solicitar cotización</a></div>
+<div style="flex: 1 1 340px; min-width: 0"><h2 style="margin: 0; font-family: Marcellus, Georgia, serif; font-weight: 400; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.12" data-c="eventos.titulo">Eventos y celebraciones</h2><p style="margin: 14px 0 28px; max-width: 460px; color: #545E78" data-c="eventos.descripcion">Reúne a tu familia, tus amigos o tu empresa alrededor de la piscina. Cuéntanos la fecha y el número de invitados para preparar una cotización.</p><a href="https://wa.me/573107314735?text=Hola%2C%20quiero%20cotizar%20un%20evento%20en%20Mirador%20del%20Sol." data-wa data-msg="Hola, quiero cotizar un evento en Mirador del Sol." target="_blank" rel="noopener" style="min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 0 28px; border-radius: 2px; font-weight: 600; text-decoration: none; background: #C74E12; color: #FFFFFF">Solicitar cotización</a><div data-video-wrap style="display:none;margin-top:28px"><h3 style="margin:0 0 16px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(22px,2.6vw,28px)">Mira nuestros eventos</h3><video data-cv="eventos.video" controls playsinline preload="none" style="width:100%;max-width:330px;aspect-ratio:9/16;border-radius:12px;box-shadow:0 16px 44px rgba(22,36,79,.20);background:#000;object-fit:cover"></video></div></div>
 <div style="flex: 1.25 1 400px; min-width: 0"><img data-c="eventos.foto" data-img src="img/eventos.jpg" alt="Fiesta de espuma en la piscina de la hostería" loading="lazy" style="display: block; width: 100%; height: clamp(300px, 36vw, 460px); object-fit: cover; object-position: center 70%"></div>
 </div>
 </section>
@@ -506,7 +506,7 @@ function eventosCarousel(d){
 function galeriaRender(d){
   var fila=document.getElementById('galeria-fila'); if(!fila) return;
   var g=(d.galeria&&d.galeria.fotos)||[];
-  var fotos=g.filter(function(x){ return x && x.foto; });
+  var fotos=g.map(function(x){ return (typeof x==='string')?{foto:x,texto:''}:x; }).filter(function(x){ return x && x.foto; });
   if(!fotos.length) return;
   fila.innerHTML='<div class="gal-grid">'+fotos.map(function(x,i){
     var cap=x.texto?'<figcaption class="gal-cap">'+x.texto+'</figcaption>':'';
@@ -521,6 +521,8 @@ function applySectionVideos(d){
   document.querySelectorAll('[data-cv]').forEach(function(v){
     var val=_gp(d, v.getAttribute('data-cv'));
     if(val){ var src=v.querySelector('source'); if(!src){ src=document.createElement('source'); src.type='video/mp4'; v.appendChild(src); } src.src=val; try{v.load();}catch(e){} }
+    var wrap=v.closest('[data-video-wrap]');
+    if(wrap){ wrap.style.display = val ? '' : 'none'; if(!val){ var sx=v.querySelector('source'); if(sx){ sx.remove(); try{v.load();}catch(e){} } } }
   });
 }
 function enhanceV2(d){
