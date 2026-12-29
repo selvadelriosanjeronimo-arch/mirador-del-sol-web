@@ -104,6 +104,7 @@
     <select id="selector-propiedad" aria-label="Propiedad"></select>
     <span class="sp"></span>
     <button class="btn btn-guardar" id="btn-guardar" type="button">Guardar cambios</button>
+    <button class="btn btn-salir" id="btn-clave" type="button" style="margin-right:8px">Cambiar contraseña</button>
     <button class="btn btn-salir" id="btn-salir" type="button">Salir</button>
   </div>
   <div class="intro-tip">Edita el contenido y dale <b>Guardar cambios</b>. Los cambios aparecen en la página al recargarla. Para las fotos, usa el botón <b>+ Foto</b>.</div>
@@ -564,6 +565,20 @@
     });
     document.getElementById('btn-guardar').addEventListener('click',guardar);
     document.getElementById('btn-salir').addEventListener('click',function(){ sb.auth.signOut().then(mostrarLogin); });
+    document.getElementById('btn-clave').addEventListener('click',function(){
+      if(!sb){ return; }
+      var np=window.prompt('Escribe la NUEVA contraseña (mínimo 6 caracteres):');
+      if(np===null) return;
+      np=np.trim();
+      if(np.length<6){ window.alert('La contraseña debe tener al menos 6 caracteres.'); return; }
+      var np2=window.prompt('Confirma la nueva contraseña:');
+      if(np2===null) return;
+      if(np!==np2.trim()){ window.alert('Las contraseñas no coinciden. Intenta de nuevo.'); return; }
+      sb.auth.updateUser({password:np}).then(function(res){
+        if(res.error){ window.alert('No se pudo cambiar la contraseña: '+res.error.message); }
+        else { window.alert('¡Listo! Tu contraseña fue cambiada. Úsala la próxima vez que inicies sesión.'); }
+      }).catch(function(e){ window.alert('No se pudo cambiar la contraseña. Intenta de nuevo.'); });
+    });
     document.getElementById('selector-propiedad').addEventListener('change',function(e){ SLUG=e.target.value; cargarContenido(); });
     sb.auth.getSession().then(function(res){ if(res.data&&res.data.session){ mostrarPanel(); } else { mostrarLogin(); } });
   }
