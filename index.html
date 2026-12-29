@@ -538,7 +538,11 @@ function enhanceV2(d){
   wireLightbox();
   var wa=(d.contacto&&d.contacto.whatsapp)||'573107314735';
   var pv=(d.portada&&d.portada.video)||'video/portada.mp4';
-  heroMedia(pv, _imgs(d.portada&&d.portada.fotos, d.portada&&d.portada.foto));
+  var _realM=function(a,s){ return _imgs(a,s).filter(function(u){ return u && u.indexOf('data:')!==0; }); };
+  var pdM=_realM(d.portada&&d.portada.fotos, d.portada&&d.portada.foto);
+  var pmM=_realM(d.portada&&d.portada.fotos_movil);
+  var _mobM=window.matchMedia&&window.matchMedia('(max-width:820px)').matches;
+  heroMedia(pv, _mobM?(pmM.length?pmM:pdM):pdM);
   roomsCarousel(d);
   diaCarousel(d);
   eventosCarousel(d);
