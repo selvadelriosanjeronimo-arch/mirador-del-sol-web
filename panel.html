@@ -134,20 +134,23 @@
   /* ---------- subida de imagenes ---------- */
   function uploadTo(file,cb){
     var isVid=/^video\//.test(file.type)||/\.(mp4|mov|webm|m4v)$/i.test(file.name);
-    if(isVid){
+    var isPdf=file.type==='application/pdf'||/\.pdf$/i.test(file.name);
+    if(isPdf){
+      if(file.size>20*1024*1024){ toast('El PDF supera 20 MB; comprímelo antes',false); cb(null); return; }
+    } else if(isVid){
       if(!/mp4/i.test(file.type) && !/\.mp4$/i.test(file.name)){ toast('El video debe ser MP4 (los .MOV del iPhone no sirven)',false); cb(null); return; }
       if(file.size>60*1024*1024){ toast('El video supera 60 MB; comprímelo antes',false); cb(null); return; }
     } else {
       if(file.size>6*1024*1024){ toast('La imagen supera 6 MB',false); cb(null); return; }
     }
-    toast('Subiendo '+(isVid?'video':'imagen')+'… puede tardar',true);
+    toast('Subiendo '+(isPdf?'PDF':isVid?'video':'imagen')+'… puede tardar',true);
     var ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
     var nombre=SLUG+'/'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.'+ext;
-    sb.storage.from(BUCKET).upload(nombre,file,{upsert:true,contentType:file.type}).then(function(res){
+    sb.storage.from(BUCKET).upload(nombre,file,{upsert:true,contentType:isPdf?'application/pdf':file.type}).then(function(res){
       if(res.error){ toast('Error subiendo: '+res.error.message,false); cb(null); return; }
       var url=sb.storage.from(BUCKET).getPublicUrl(nombre).data.publicUrl;
-      toast('Imagen subida ✓',true); cb(url);
-    }).catch(function(){ toast('Error subiendo imagen',false); cb(null); });
+      toast(isPdf?'PDF subido ✓ Falta Guardar cambios':'Imagen subida ✓',true); cb(url);
+    }).catch(function(){ toast('Error subiendo '+(isPdf?'el PDF':'imagen'),false); cb(null); });
   }
 
   /* ---------- campos estaticos ---------- */
@@ -219,6 +222,28 @@
     wrap.appendChild(box); wrap.appendChild(ctrl); outer.appendChild(wrap);
     var hint=el('div','hint'); hint.textContent='Solo MP4 y liviano. Los videos del iPhone (.MOV) no sirven directo; conviértelos a MP4 primero.'; outer.appendChild(hint);
     return outer;
+  }
+
+  /* ---------- PDF único (carta del restaurante) ---------- */
+  function pdfFieldSingle(label,path){
+    var outer=el('div','campo');
+    var lab=el('label'); lab.textContent=label; outer.appendChild(lab);
+    var estado=el('div'); estado.style.cssText='margin:0 0 10px;font-size:15px'; outer.appendChild(estado);
+    var file=el('input'); file.type='file'; file.accept='application/pdf,.pdf'; file.id=lab.htmlFor='pdf_'+cssId(path); outer.appendChild(file);
+    var rm=el('button'); rm.type='button'; rm.textContent='Quitar y volver a la carta original'; rm.style.cssText='margin-top:8px;background:#fff;border:1px solid var(--linea);border-radius:8px;color:#C0392B;padding:7px 12px;cursor:pointer;font-size:13px';
+    outer.appendChild(rm);
+    function paint(){
+      var u=getPath(CURRENT,path); estado.textContent=''; rm.style.display=u?'':'none';
+      if(!u){ estado.textContent='Se está mostrando la carta original. Sube un PDF para cambiarla.'; return; }
+      var a=el('a'); a.href=u; a.target='_blank'; a.rel='noopener'; a.textContent='Ver el PDF subido'; estado.appendChild(a);
+    }
+    file.onchange=function(){
+      var f=file.files[0]; if(!f) return;
+      if(f.type!=='application/pdf'&&!/\.pdf$/i.test(f.name)){ toast('El archivo debe ser PDF',false); file.value=''; return; }
+      uploadTo(f,function(url){ file.value=''; if(url){ setPath(CURRENT,path,url); paint(); } });
+    };
+    rm.onclick=function(){ setPath(CURRENT,path,''); paint(); };
+    paint(); return outer;
   }
 
   /* ---------- lista de videos (habitaciones) ---------- */
@@ -469,6 +494,14 @@
       dds.b.appendChild(bl);
     });
     cont.appendChild(dds.s);
+
+    // CARTA (solo la página de Selva la muestra)
+    if(SLUG==='selva'){
+      var ca=sec('&#127869;&#65039;','Carta del restaurante',open());
+      ca.b.appendChild(pdfFieldSingle('Carta en PDF','carta.pdf'));
+      var cah=el('div','hint'); cah.textContent='Al subir otro PDF y guardar, reemplaza la carta anterior. El enlace para los clientes es siempre el mismo: www.selvadelrio.com/carta'; ca.b.appendChild(cah);
+      cont.appendChild(ca.s);
+    }
 
     // PLANES ESPECIALES
     var pe=sec('&#127873;','Planes especiales',open());
